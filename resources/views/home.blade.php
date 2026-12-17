@@ -669,44 +669,30 @@
         </div>
     </section>
     --}}
+    {{-- ═══════════════════════════════════════════════════════════ about ═══ --}}
+    <section class="home-about" id="about" aria-labelledby="about-title">
+        <div class="home-shell">
+            <div class="home-about-inner home-reveal">
+                <div class="home-section-head">
+                    <p class="home-eyebrow">About us</p>
+                    <h2 id="about-title">Built and run by {{ config('company.legal_name') }}</h2>
+                    <p>
+                        Inventra is a business operations platform for growing trading and retail businesses in Nigeria.
+                        It is developed, owned and operated by {{ config('company.legal_name') }}, a company registered in
+                        {{ config('company.country') }}.
+                    </p>
+                </div>
+                <a href="{{ route('about') }}" class="home-btn home-btn-ghost">
+                    More about Inventra
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
 </main>
 
 {{-- ═══════════════════════════════════════════════════════════ footer ═══ --}}
-<footer class="home-footer">
-    <div class="home-shell">
-        <div class="home-footer-grid">
-            <div class="home-footer-brand">
-                <span class="home-footer-lockup">
-                    <span><img src="{{ asset('images/figma/auth-logo-mark.png') }}" alt=""></span>
-                    <strong>inventra</strong>
-                </span>
-                <p>A business operations workspace for growing trading and retail businesses — inventory, sales, customers, purchasing, expenses and operational reports in one place.</p>
-            </div>
-
-            <div class="home-footer-col">
-                <h2>Product</h2>
-                <ul>
-                    <li><a href="#features">Features</a></li>
-                    {{-- COMMENTED OUT with their sections --}}
-                    {{-- <li><a href="#how-it-works">How it works</a></li> --}}
-                    {{-- <li><a href="#built-for-business">Built for business</a></li> --}}
-                </ul>
-            </div>
-
-            <div class="home-footer-col">
-                <h2>Access</h2>
-                <ul>
-                    <li><a href="{{ route('login') }}">Sign in</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="home-footer-base">
-            <p>&copy; {{ now(config('business.timezone'))->year }} Inventra. All rights reserved.</p>
-            <p>Operational records only. No profit, cost-of-goods or tax accounting.</p>
-        </div>
-    </div>
-</footer>
+<x-site-footer />
 @livewireScriptConfig
 </body>
 </html>

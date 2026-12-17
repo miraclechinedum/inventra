@@ -85,6 +85,9 @@ body { color:var(--inventra-text); }
 .inventra-auth-page .inventra-register-form .inventra-auth-eyebrow{margin:6px 0 0}
 .inventra-auth-switch{margin-top:16px;color:#64748b;font-size:13px;text-align:center}
 .inventra-auth-switch a{color:#1d4ed8;font-weight:600}
+.inventra-auth-legal{margin-top:10px;color:#94a3b8;font-size:12px;line-height:1.5;text-align:center}
+.inventra-auth-legal a{color:#475569;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.inventra-auth-legal a:hover{color:#1d4ed8}
 
 /* Dashboard first-run checklist. */
 .dash-setup{margin-bottom:20px;padding:16px 20px}

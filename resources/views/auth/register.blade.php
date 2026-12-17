@@ -21,4 +21,5 @@
         <button type="submit" class="inventra-sign-in" x-bind:disabled="submitting"><span x-show="! submitting">Create account</span><span x-cloak x-show="submitting">Creating your account…</span></button>
     </form>
     <p class="inventra-auth-switch">Already have an account? <a href="{{ route('login') }}">Sign in</a></p>
+    <p class="inventra-auth-legal">By creating an account you agree to the <a href="{{ route('terms') }}">Terms of Service</a> and confirm you have read the <a href="{{ route('privacy') }}">Privacy Policy</a>.</p>
 </x-auth-layout>

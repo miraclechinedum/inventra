@@ -547,7 +547,7 @@ html:has(.inventra-home) { scroll-behavior: smooth; }
     -webkit-mask-image: radial-gradient(78% 100% at 50% 0%, #000 0%, transparent 74%);
 }
 .home-footer > * { position: relative; z-index: 1; }
-.home-footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 40px; }
+.home-footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; }
 
 /* The flat logo is a dark navy wordmark, so the footer reuses the lockup the
    login brand panel already uses on dark: white tile, mark, white wordmark. */
@@ -563,6 +563,59 @@ html:has(.inventra-home) { scroll-behavior: smooth; }
 .home-footer-col a:hover { color: #fff; }
 .home-footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 44px; padding-top: 22px; }
 .home-footer-base p { color: #8fa5cd; font-size: 12.5px; }
+.home-footer-brand .home-footer-owner { margin-top: 14px; color: #c2d2ee; }
+.home-footer-owner strong { color: #fff; font-weight: 600; }
+.home-footer-contact address { display: grid; gap: 2px; margin-top: 16px; color: #c2d2ee; font-size: 13.5px; font-style: normal; line-height: 1.55; }
+.home-footer-contact .home-footer-label { margin-top: 10px; color: #8fa5cd; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.home-footer-contact .home-footer-label:first-child { margin-top: 0; }
+.home-footer-contact address a { justify-self: start; overflow-wrap: anywhere; }
+
+/* ═══════════════════════════════════════════════════════ about band ═══ */
+.home-about { padding-block: 0 96px; }
+.home-about-inner {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px;
+    border: 1px solid var(--home-line); border-radius: 22px; background: var(--home-tint); padding: 40px;
+}
+
+/* ═══════════════════════════════════════ company and legal pages ═══ */
+.site-hero { border-bottom: 1px solid var(--home-line); background: linear-gradient(180deg, var(--home-tint) 0%, #fff 100%); padding-block: 64px 48px; }
+.site-hero h1 { margin-top: 16px; font-size: clamp(32px, 4.4vw, 52px); font-weight: 700; }
+.site-hero .site-lead { max-width: 760px; margin-top: 18px; color: var(--home-body); font-size: clamp(16px, 1.5vw, 18px); }
+.site-hero .site-meta { margin-top: 14px; color: var(--home-muted); font-size: 13.5px; }
+
+.site-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 56px; padding-block: 56px 96px; }
+.site-body-legal { grid-template-columns: 240px minmax(0, 1fr); }
+
+.site-toc { position: sticky; top: 96px; }
+.site-toc h2 { color: var(--home-ink); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.site-toc ol { display: grid; gap: 2px; margin-top: 14px; }
+.site-toc a { display: block; border-radius: 8px; padding: 6px 10px; margin-inline: -10px; color: var(--home-body); font-size: 13.5px; line-height: 1.4; }
+.site-toc a:hover { background: #f1f5ff; color: var(--home-blue); }
+
+.site-prose { max-width: 760px; color: var(--home-body); font-size: 15.5px; line-height: 1.75; }
+.site-prose section + section { margin-top: 44px; }
+.site-prose section { scroll-margin-top: 96px; }
+.site-prose h2 { font-size: clamp(21px, 2vw, 25px); font-weight: 700; }
+.site-prose h3 { margin-top: 26px; font-size: 17px; font-weight: 600; }
+.site-prose p, .site-prose ul { margin-top: 14px; }
+.site-prose ul { display: grid; gap: 8px; padding-left: 22px; list-style: disc; }
+.site-prose li::marker { color: var(--home-blue); }
+.site-prose strong { color: var(--home-ink); font-weight: 600; }
+.site-prose a, .site-card a { color: var(--home-blue); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.site-prose a:hover, .site-card a:hover { color: var(--home-blue-deep); }
+
+.site-contact { display: grid; gap: 2px; margin-top: 14px; font-style: normal; }
+.site-contact strong { color: var(--home-ink); }
+
+.site-card { position: sticky; top: 96px; border: 1px solid var(--home-line); border-radius: 20px; background: #fff; padding: 28px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 40px -28px rgba(15, 23, 42, .25); }
+.site-card h2 { font-size: 19px; font-weight: 700; }
+.site-card > p { margin-top: 12px; font-size: 14.5px; }
+.site-card strong { color: var(--home-ink); font-weight: 600; }
+.site-card dl { display: grid; gap: 4px; border-top: 1px solid var(--home-line-soft); margin: 20px 0 0; padding-top: 18px; font-size: 14px; }
+.site-card dt { margin-top: 10px; color: var(--home-muted); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.site-card dt:first-child { margin-top: 0; }
+.site-card dd { margin: 0; color: var(--home-ink); }
+.site-card address { display: grid; font-style: normal; }
 
 /* ═══════════════════════════════════════════════════════ motion ═══════ */
 .home-reveal { opacity: 0; transform: translateY(18px); }
@@ -637,8 +690,12 @@ html:not(.js-motion) .home-reveal { opacity: 1; transform: none; }
     .home-step:nth-child(2n)::after, .home-step:last-child::after { display: none; }
     .home-flow { grid-template-columns: 1fr 1fr; row-gap: 34px; }
     .home-flow-item::before { display: none; }
-    .home-footer-grid { grid-template-columns: 1fr 1fr; }
-    .home-footer-brand { grid-column: span 2; }
+    .home-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-footer-brand { grid-column: 1 / -1; }
+    .site-body, .site-body-legal { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .site-toc, .site-card { position: static; }
+    .site-toc { border: 1px solid var(--home-line); border-radius: 16px; background: var(--home-tint); padding: 20px 22px; }
+    .site-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
 }
 
 @media (max-width: 860px) {
@@ -680,6 +737,12 @@ html:not(.js-motion) .home-reveal { opacity: 1; transform: none; }
     .home-cta-actions .home-btn { flex: 1 1 100%; }
     .home-footer-grid { grid-template-columns: 1fr; gap: 30px; }
     .home-footer-brand { grid-column: span 1; }
+    .home-about { padding-block: 0 64px; }
+    .home-about-inner { padding: 28px 22px; border-radius: 18px; }
+    .site-hero { padding-block: 44px 34px; }
+    .site-body { padding-block: 36px 64px; }
+    .site-toc ol { grid-template-columns: minmax(0, 1fr); }
+    .site-card { padding: 22px; }
 }
 
 @media (max-width: 480px) {

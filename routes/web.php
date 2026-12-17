@@ -36,6 +36,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->name('home');
 
+// Public company and legal pages. Static views that read only config('company'), deliberately
+// outside the guest group so signed-in users can open them as well.
+Route::view('/about', 'site.about')->name('about');
+Route::view('/privacy', 'site.privacy')->name('privacy');
+Route::view('/terms', 'site.terms')->name('terms');
+Route::permanentRedirect('/about-us', '/about');
+Route::permanentRedirect('/privacy-policy', '/privacy');
+Route::permanentRedirect('/terms-of-service', '/terms');
+
 Route::get('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'verify'])->name('webhooks.whatsapp.verify');
 Route::post('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'handle'])
     ->middleware(['whatsapp.webhook.size', 'throttle:whatsapp-webhook'])
