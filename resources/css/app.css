@@ -2,6 +2,11 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+/* Framework views the application renders without overriding: the maintenance (503), 403 and 429
+   pages, and the /up health page. A clean production build has no compiled view cache to find
+   their classes in. */
+@source '../../vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/views/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Foundation/resources/health-up.blade.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
