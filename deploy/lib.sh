@@ -21,16 +21,23 @@ ok() { printf '%s  ok%s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
 warn() { printf '%swarn%s %s\n' "$C_YELLOW" "$C_RESET" "$*" >&2; }
 die() { printf '%sfail%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; exit 1; }
 
-# Non-interactive SSH: key authentication only, never a password prompt.
+# Key authentication only, never a password prompt. Connection sharing is disabled: a multiplexed
+# master that stalls makes rsync hang indefinitely, while a fresh connection per call fails fast.
+# Keepalives end a dead connection instead of waiting on it.
+SSH_OPTS="-o BatchMode=yes -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+export RSYNC_RSH="ssh $SSH_OPTS"
+
 remote() {
-    ssh -o BatchMode=yes "$INVENTRA_SSH_HOST" "$@"
+    # shellcheck disable=SC2086
+    ssh $SSH_OPTS "$INVENTRA_SSH_HOST" "$@"
 }
 
 # Runs a local script on the server through stdin, so read-only checks leave no file behind.
 remote_script() {
     local script="$1"
     shift
-    ssh -o BatchMode=yes "$INVENTRA_SSH_HOST" bash -s -- "$@" < "$script"
+    # shellcheck disable=SC2086
+    ssh $SSH_OPTS "$INVENTRA_SSH_HOST" bash -s -- "$@" < "$script"
 }
 
 # Requires the operator to type an exact phrase. Refuses when there is no terminal to type it in.
@@ -58,7 +65,7 @@ sha256_of_stdin() {
 sync_remote_tooling() {
     remote "mkdir -p '$REMOTE_TOOL/bin' '$REMOTE_TOOL/releases' '$REMOTE_TOOL/backups' '$REMOTE_TOOL/runs' '$REMOTE_TOOL/tmp' && chmod 700 '$REMOTE_TOOL'" \
         || die "Could not prepare $REMOTE_TOOL on the server."
-    rsync -rlt "$DEPLOY_DIR/remote/" "$INVENTRA_SSH_HOST:$REMOTE_TOOL/bin/" \
+    rsync -e "$RSYNC_RSH" -rlt "$DEPLOY_DIR/remote/" "$INVENTRA_SSH_HOST:$REMOTE_TOOL/bin/" \
         || die "Could not upload the server-side deployment scripts."
     remote "chmod 700 '$REMOTE_TOOL/bin' && chmod 600 '$REMOTE_TOOL/bin/'*" \
         || die "Could not restrict the deployment scripts' permissions."

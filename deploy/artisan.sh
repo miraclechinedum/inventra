@@ -34,4 +34,5 @@ fi
 
 # A terminal is allocated so interactive commands (inventra:create-admin) can prompt, including for
 # hidden password input that never appears in this script's arguments or logs.
-ssh -t -o BatchMode=yes "$INVENTRA_SSH_HOST" "cd '$REMOTE_APP' && '$INVENTRA_REMOTE_PHP' artisan $(printf '%q ' "$@")"
+# shellcheck disable=SC2086
+ssh -t $SSH_OPTS "$INVENTRA_SSH_HOST" "cd '$REMOTE_APP' && '$INVENTRA_REMOTE_PHP' artisan $(printf '%q ' "$@")"

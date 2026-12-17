@@ -46,7 +46,7 @@ release_id="$(basename "$build_dir")"
 
 info "Comparing release $release_id with production (read-only)"
 compare() {
-    rsync -rlpt --checksum --dry-run --itemize-changes "$@" | grep -E '^[<>ch]f' || true
+    rsync -e "$RSYNC_RSH" -rlpt --checksum --dry-run --itemize-changes "$@" | grep -E '^[<>ch]f' || true
 }
 app_changes="$(compare --exclude='/.env' --exclude='/.env.*' --exclude='/storage/' --exclude='/bootstrap/cache/' --exclude='/public/' \
     "$build_dir/app/" "$INVENTRA_SSH_HOST:$REMOTE_APP/")"
@@ -96,8 +96,8 @@ if [ -n "$previous" ]; then
     link_dest=(--link-dest="$home/$REMOTE_TOOL/releases/$previous/app")
 fi
 remote "mkdir -p '$REMOTE_TOOL/releases/$release_id'"
-rsync -rlptz --checksum ${link_dest[@]+"${link_dest[@]}"} "$build_dir/app/" "$INVENTRA_SSH_HOST:$REMOTE_TOOL/releases/$release_id/app/"
-rsync -rlptz --checksum "$build_dir/public/" "$INVENTRA_SSH_HOST:$REMOTE_TOOL/releases/$release_id/public/"
+rsync -e "$RSYNC_RSH" -rlptz --checksum ${link_dest[@]+"${link_dest[@]}"} "$build_dir/app/" "$INVENTRA_SSH_HOST:$REMOTE_TOOL/releases/$release_id/app/"
+rsync -e "$RSYNC_RSH" -rlptz --checksum "$build_dir/public/" "$INVENTRA_SSH_HOST:$REMOTE_TOOL/releases/$release_id/public/"
 ok "Uploaded to $REMOTE_TOOL/releases/$release_id"
 
 info "Activating on the server"
