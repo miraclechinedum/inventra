@@ -2437,12 +2437,15 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: #1d4ed8; }
     .dash-revenue, .dash-low-stock { min-height: 0; }
     .dash-chart { padding-left: 14px; padding-right: 14px; }
     .dash-bar { max-width: 56px; }
-    /* The search box takes its own row so Record Sale is never pushed off screen. The shell's
-       `.inventra-top-actions { flex: none }` would otherwise forbid wrapping, and its mobile rule
-       hides every icon button — which would take the notification bell with it. Both are
-       overridden here rather than edited in the shared layout rules. */
+    /* Two rows: Menu and title on the left with the bell and Record Sale on the right, then the
+       search box across the full width. The actions wrapper steps out of the layout so its three
+       children become items of the header itself: the title takes the free space, and the
+       full-basis search is the only item that wraps. The shell's mobile rule hides every icon
+       button, which would take the notification bell with it, so the bell is re-shown here
+       rather than edited in the shared layout rules. */
     .inventra-topbar { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-    .inventra-top-actions { flex: 1 1 100%; flex-wrap: wrap; }
+    .inventra-topbar-title { flex: 1 1 0; }
+    .inventra-top-actions { display: contents; }
     .inventra-top-actions .topbar-notifications .inventra-icon-button { display: inline-flex; }
     .topbar-search { flex: 1 1 100%; order: 3; }
     .topbar-search-panel, .topbar-notification-panel { width: min(360px, calc(100vw - 24px)); }
