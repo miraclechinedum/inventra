@@ -1,5 +1,5 @@
 <x-app-layout title="Staff activity">
-    <a href="{{ route('staff.show', $staffMember) }}" class="text-sm font-semibold text-[#0b56c9]">← {{ $staffMember->name }}</a>
+    <a href="{{ route('staff.show', $staffMember) }}" class="text-sm font-semibold text-brand">← {{ $staffMember->name }}</a>
     <div class="mt-3 flex items-start gap-4">
         <x-entity-image :url="$staffMember->photo_path ? route('users.photo', $staffMember) : null" :label="$staffMember->name" size="h-14 w-14" rounded="rounded-full" />
         <div>
@@ -24,7 +24,7 @@
 
         <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($activity['metrics'] as $metric)
-                <div class="rounded-xl border border-[#e7ebf0] p-4">
+                <div class="rounded-xl border border-line p-4">
                     <p class="text-xs uppercase tracking-wide text-slate-500">{{ $metric['label'] }}</p>
                     <p class="mt-1 text-2xl font-bold">{{ number_format((int) $metric['count']) }}</p>
                     @if($metric['value'] !== null)<p class="mt-1 text-sm font-semibold text-slate-700">&#8358;{{ \App\Support\Money::format($metric['value']) }}</p>@endif

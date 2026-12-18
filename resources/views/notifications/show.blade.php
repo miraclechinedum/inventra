@@ -1,5 +1,5 @@
 <x-app-layout :title="$alert->title">
-<a href="{{ route('notifications.index') }}" class="font-semibold text-[#0b56c9]">← Notifications</a>
+<a href="{{ route('notifications.index') }}" class="font-semibold text-brand">← Notifications</a>
 
 <div class="mt-4 max-w-3xl rounded-2xl border bg-white p-6">
     <p class="flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@
             </form>
         @endif
         @if($subjectUrl !== null)
-            <a href="{{ $subjectUrl }}" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-[#0b56c9]">Open {{ $alert->subject_type }}</a>
+            <a href="{{ $subjectUrl }}" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-brand">Open {{ $alert->subject_type }}</a>
         @else
             <span class="rounded-xl border border-dashed border-slate-300 px-4 py-2 text-sm text-slate-500">Subject is no longer available</span>
         @endif

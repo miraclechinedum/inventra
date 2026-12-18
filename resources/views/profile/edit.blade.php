@@ -154,6 +154,36 @@
             </div>
         </section>
 
+        {{-- ── Appearance ───────────────────────────────────────────────────────────────────── --}}
+        {{-- Saved in this browser rather than on the account, like the device's own appearance
+             setting; the picker script writes it and every page shell reads it before painting. --}}
+        @php($currentTheme = \App\Enums\ThemePreference::fromRequest(request()))
+        <section class="pf-section">
+            <fieldset class="pf-theme">
+                <legend class="pf-section-label">Appearance</legend>
+                <div class="pf-theme-options">
+                    @foreach (\App\Enums\ThemePreference::cases() as $theme)
+                        <label class="pf-theme-option">
+                            <input type="radio" name="theme" value="{{ $theme->value }}" data-theme-choice @checked($theme === $currentTheme)>
+                            <span class="pf-theme-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    @if ($theme === \App\Enums\ThemePreference::Light)
+                                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                                    @elseif ($theme === \App\Enums\ThemePreference::Dark)
+                                        <path d="M20.98 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.77 9.79z"/>
+                                    @else
+                                        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                                    @endif
+                                </svg>
+                            </span>
+                            <span class="pf-theme-body"><strong>{{ $theme->label() }}</strong><small>{{ $theme->description() }}</small></span>
+                        </label>
+                    @endforeach
+                </div>
+                <p class="pf-theme-note">Saved in this browser. System follows your device&rsquo;s light or dark setting.</p>
+            </fieldset>
+        </section>
+
         {{-- ── Security ─────────────────────────────────────────────────────────────────────── --}}
         <section class="pf-section">
             <p class="pf-section-label">Security</p>

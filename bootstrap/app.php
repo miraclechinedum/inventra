@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ThemePreference;
 use App\Http\Middleware\ApplySecurityHeaders;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureOwnerEmailIsVerified;
@@ -33,6 +34,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
         $middleware->validateCsrfTokens(except: ['webhooks/whatsapp']);
+        // Written by the theme picker in the browser, so it cannot carry the framework's encryption;
+        // the value is only ever matched against ThemePreference's allowlist.
+        $middleware->encryptCookies(except: [ThemePreference::COOKIE]);
         // Route model binding resolves tenant-owned models through the business scope, so the
         // account check and the Business must be established before bindings are substituted.
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: EnsureAccountIsActive::class);

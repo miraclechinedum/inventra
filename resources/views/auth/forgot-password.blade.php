@@ -9,6 +9,6 @@
             <span x-show="! submitting">Send reset instructions</span>
             <span x-cloak x-show="submitting">Sending…</span>
         </x-primary-button>
-        <a href="{{ route('login') }}" class="block text-center text-sm font-semibold text-[#0b56c9] hover:underline">Back to sign in</a>
+        <a href="{{ route('login') }}" class="block text-center text-sm font-semibold text-brand hover:underline">Back to sign in</a>
     </form>
 </x-auth-layout>

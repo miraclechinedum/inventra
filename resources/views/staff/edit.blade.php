@@ -1,6 +1,6 @@
 <x-app-layout title="Edit staff">
     <div class="mb-6">
-        <a href="{{ route('staff.show', $staffMember) }}" class="text-sm font-semibold text-[#0b56c9]">← Staff details</a>
+        <a href="{{ route('staff.show', $staffMember) }}" class="text-sm font-semibold text-brand">← Staff details</a>
         <h1 class="mt-3 text-3xl font-bold">Edit {{ $staffMember->name }}</h1>
         <p class="mt-2 text-slate-600">Update basic contact details. Role and account-state changes are controlled separately.</p>
     </div>

@@ -1,5 +1,5 @@
 <x-app-layout :title="'Corrections for '.$sale->sale_number">
-    <a href="{{ route('sales.show', $sale) }}" class="text-sm font-semibold text-[#0b56c9]">← {{ $sale->sale_number }}</a>
+    <a href="{{ route('sales.show', $sale) }}" class="text-sm font-semibold text-brand">← {{ $sale->sale_number }}</a>
     <h1 class="mt-3 text-3xl font-bold">Correction history</h1>
     <p class="mt-2 text-slate-600">Every correction recorded against this Sale, with the lines it replaced. Nothing here was overwritten — superseded lines are kept.</p>
 

@@ -57,7 +57,9 @@ class SidebarActiveStateTest extends TestCase
         $css = file_get_contents(resource_path('css/app.css'));
 
         $this->assertMatchesRegularExpression('/\.inventra-nav-icon \{[^}]*background-color:var\(--inventra-secondary\)/', $css);
-        $this->assertMatchesRegularExpression('/\.inventra-nav-item\.is-active \.inventra-nav-icon \{[^}]*background-color:var\(--inventra-primary\)/', $css);
+        // The active icon takes the active label's themed brand colour, in light and dark alike.
+        $this->assertMatchesRegularExpression('/\.inventra-nav-item\.is-active \{[^}]*color:var\(--brand-ink\)/', $css);
+        $this->assertMatchesRegularExpression('/\.inventra-nav-item\.is-active \.inventra-nav-icon \{[^}]*background-color:var\(--brand-ink\)/', $css);
         $this->assertDoesNotMatchRegularExpression('/\.inventra-nav-item:(hover|focus)[^{]*\.inventra-nav-icon/', $css);
     }
 

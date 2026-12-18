@@ -54,7 +54,7 @@
         : collect();
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Enums\ThemePreference::fromRequest(request())->value }}">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -65,7 +65,7 @@
     <a href="#main-content" class="inventra-skip-link">Skip to content</a>
     <button type="button" class="inventra-nav-backdrop" x-cloak x-show="menuOpen" x-on:click="closeMenu" aria-label="Close navigation" tabindex="-1"></button>
     <aside id="app-navigation" class="inventra-sidebar" x-bind:inert="compact && !menuOpen" x-bind:role="compact ? 'dialog' : null" x-bind:aria-modal="compact && menuOpen ? 'true' : null" aria-label="Application navigation">
-        <div class="inventra-brand-row"><a href="{{ route('dashboard') }}" class="inventra-logo"><img src="{{ asset('images/figma/inventra-logo.png') }}" alt="Inventra"></a><button type="button" class="inventra-menu-close" x-on:click="closeMenu" aria-label="Close navigation" data-tooltip="Close navigation">×</button></div>
+        <div class="inventra-brand-row"><a href="{{ route('dashboard') }}" class="inventra-logo"><img src="{{ asset('images/figma/inventra-logo.png') }}" alt="Inventra" class="theme-light-only"><img src="{{ asset('images/figma/inventra-logo-dark.png') }}" alt="Inventra" class="theme-dark-only" loading="lazy"></a><button type="button" class="inventra-menu-close" x-on:click="closeMenu" aria-label="Close navigation" data-tooltip="Close navigation">×</button></div>
         <nav class="inventra-nav" aria-label="Primary navigation">
             @foreach($groups as $group => $items)
                 <div class="inventra-nav-group"><p>{{ $group }}</p>

@@ -1,0 +1,214 @@
+/*
+ * Colour themes: light, dark and system.
+ *
+ * <html data-theme> is rendered server-side from the visitor's saved choice (App\Enums\ThemePreference),
+ * so the first paint is already in the right theme. Pages without the attribute (the public website,
+ * printable documents) are always light.
+ *
+ * Each token below carries both of its values behind two "space toggles". Exactly one of --when-light
+ * and --when-dark is the guaranteed-invalid `initial`, so var() falls back to that theme's value;
+ * the other is a single space and contributes nothing. Changing theme flips only the two toggles, and
+ * "system" flips them inside a prefers-color-scheme query, so it follows the operating system live
+ * without script. light-dark() would express the same thing, but Safari before 17.5 lacks it and the
+ * build does not polyfill it.
+ *
+ * Tokens are declared on every [data-theme] element as well as the root, so a subtree can carry its
+ * own theme: a receipt is paper and stays light on a dark page (data-theme="light"). Solid fills that
+ * carry white text (primary buttons, status badges, the sign-in brand panel) keep one value in both
+ * themes and are written as plain colours where they are used.
+ */
+:root,
+[data-theme='light'] {
+    color-scheme: light;
+    --when-light: initial;
+    --when-dark: ;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+    --when-light: ;
+    --when-dark: initial;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-theme='system'] {
+        color-scheme: dark;
+        --when-light: ;
+        --when-dark: initial;
+    }
+}
+
+/* Paper is light: printing from a dark screen produces the same receipt as from a light one. */
+@media print {
+    :root,
+    [data-theme] {
+        color-scheme: light;
+        --when-light: initial;
+        --when-dark: ;
+    }
+}
+
+:root,
+[data-theme] {
+    --page-backdrop: var(--when-light, transparent) var(--when-dark, #0b1120);
+
+    /* Page and surfaces */
+    --canvas: var(--when-light, #f5f7fb) var(--when-dark, #0b1120);
+    --canvas-2: var(--when-light, #f8fafc) var(--when-dark, #0d1424);
+    --surface: var(--when-light, #ffffff) var(--when-dark, #131c2e);
+    --surface-raised: var(--when-light, #fbfcfe) var(--when-dark, #151e30);
+    --surface-subtle: var(--when-light, #f8fafc) var(--when-dark, #172032);
+    --surface-sunken: var(--when-light, #f6f8fb) var(--when-dark, #182134);
+    --surface-muted: var(--when-light, #f1f5f9) var(--when-dark, #1b2437);
+    --surface-muted-2: var(--when-light, #eef2f7) var(--when-dark, #1d2639);
+    --surface-strong: var(--when-light, #e8edf5) var(--when-dark, #202a3d);
+    --surface-stronger: var(--when-light, #e2e8f0) var(--when-dark, #242e42);
+    --surface-control: var(--when-light, #cbd5e1) var(--when-dark, #343e53);
+    --surface-control-2: var(--when-light, #94a3b8) var(--when-dark, #5d6b82);
+    --surface-inverse: var(--when-light, #0f172a) var(--when-dark, #2b3850);
+    --chat-wallpaper: var(--when-light, #ece5dd) var(--when-dark, #0b141a);
+
+    /* Text */
+    --ink: var(--when-light, #0f172a) var(--when-dark, #e4ebf9);
+    --ink-2: var(--when-light, #1e293b) var(--when-dark, #d2dae7);
+    --ink-3: var(--when-light, #334155) var(--when-dark, #bcc3d0);
+    --ink-4: var(--when-light, #475569) var(--when-dark, #aab2be);
+    --ink-muted: var(--when-light, #64748b) var(--when-dark, #8f99aa);
+    --ink-muted-2: var(--when-light, #7c8ba1) var(--when-dark, #7d8798);
+    --ink-faint: var(--when-light, #94a3b8) var(--when-dark, #6c7586);
+    --ink-disabled: var(--when-light, #cbd5e1) var(--when-dark, #5a6579);
+
+    /* Lines */
+    --line-faint: var(--when-light, #f8fafc) var(--when-dark, #262f40);
+    --line-soft: var(--when-light, #f1f5f9) var(--when-dark, #293243);
+    --line: var(--when-light, #e6eaf1) var(--when-dark, #2f384a);
+    --line-2: var(--when-light, #e2e8f0) var(--when-dark, #30394b);
+    --line-strong: var(--when-light, #d6dee9) var(--when-dark, #363f52);
+    --line-stronger: var(--when-light, #cbd5e1) var(--when-dark, #3c4558);
+    --line-control: var(--when-light, #94a3b8) var(--when-dark, #5c667a);
+    --line-ink: var(--when-light, #64748b) var(--when-dark, #8b99ae);
+    --line-inverse: var(--when-light, #0f172a) var(--when-dark, #e2e8f0);
+
+    /* Brand */
+    --brand-ink: var(--when-light, #1d4ed8) var(--when-dark, #86abff);
+    --brand-ink-2: var(--when-light, #2547d0) var(--when-dark, #93aefc);
+    --brand-ink-strong: var(--when-light, #1e40af) var(--when-dark, #a9c1ff);
+    --brand-soft: var(--when-light, #eff6ff) var(--when-dark, #17293f);
+    --brand-soft-2: var(--when-light, #dbeafe) var(--when-dark, #1b2e45);
+    --brand-wash: var(--when-light, #f8fbff) var(--when-dark, #1b2737);
+    --brand-indigo-soft: var(--when-light, #eef2ff) var(--when-dark, #212742);
+    --brand-control: var(--when-light, #bfdbfe) var(--when-dark, #21344c);
+    --brand-line: var(--when-light, #dbeafe) var(--when-dark, #32455c);
+    --brand-line-2: var(--when-light, #bfdbfe) var(--when-dark, #314c6d);
+    --brand-line-3: var(--when-light, #93c5fd) var(--when-dark, #36567a);
+    --brand-line-strong: var(--when-light, #1d4ed8) var(--when-dark, #6593fb);
+    --brand-ring: var(--when-light, #dbeafe) var(--when-dark, #1e3a6b);
+    --brand-glow: var(--when-light, #2547d01f) var(--when-dark, #5b8cff33);
+    --brand-glow-2: var(--when-light, #2547d022) var(--when-dark, #5b8cff38);
+
+    /* Success */
+    --success-ink: var(--when-light, #047857) var(--when-dark, #5ee0b0);
+    --success-ink-2: var(--when-light, #15803d) var(--when-dark, #7ee6a0);
+    --success-ink-3: var(--when-light, #16a34a) var(--when-dark, #4ade80);
+    --success-soft: var(--when-light, #ecfdf3) var(--when-dark, #0c2e1f);
+    --success-soft-2: var(--when-light, #dcfce7) var(--when-dark, #11301f);
+    --success-line: var(--when-light, #a7f3d0) var(--when-dark, #1a533d);
+    --success-line-2: var(--when-light, #86efac) var(--when-dark, #29573a);
+    --success-line-strong: var(--when-light, #10b981) var(--when-dark, #1eb37e);
+
+    /* Warning */
+    --warning-ink: var(--when-light, #b45309) var(--when-dark, #f5b94a);
+    --warning-ink-strong: var(--when-light, #92400e) var(--when-dark, #fcd34d);
+    --warning-ink-3: var(--when-light, #f59e0b) var(--when-dark, #fbbf24);
+    --warning-soft: var(--when-light, #fffbeb) var(--when-dark, #2e2604);
+    --warning-soft-2: var(--when-light, #fef3c7) var(--when-dark, #312907);
+    --warning-line: var(--when-light, #fde68a) var(--when-dark, #504410);
+    --warning-line-2: var(--when-light, #fcd34d) var(--when-dark, #584917);
+    --warning-line-strong: var(--when-light, #f59e0b) var(--when-dark, #cf8618);
+
+    /* Danger */
+    --danger-ink: var(--when-light, #dc2626) var(--when-dark, #f87171);
+    --danger-ink-strong: var(--when-light, #b91c1c) var(--when-dark, #fca5a5);
+    --danger-soft: var(--when-light, #fef2f2) var(--when-dark, #3b1f20);
+    --danger-soft-2: var(--when-light, #fee2e2) var(--when-dark, #422123);
+    --danger-line: var(--when-light, #fecaca) var(--when-dark, #693a3c);
+    --danger-line-2: var(--when-light, #fca5a5) var(--when-dark, #764444);
+    --danger-line-strong: var(--when-light, #dc2626) var(--when-dark, #ef675c);
+
+    /* Other accents */
+    --violet-ink: var(--when-light, #6d28d9) var(--when-dark, #c1b3ff);
+    --indigo-ink: var(--when-light, #4f46e5) var(--when-dark, #abb6fd);
+    --violet-soft: var(--when-light, #ede9fe) var(--when-dark, #2d2642);
+    --info-ink: var(--when-light, #0369a1) var(--when-dark, #82c6fa);
+    --info-soft: var(--when-light, #e0f2fe) var(--when-dark, #0d2e40);
+}
+
+html[data-theme] {
+    background-color: var(--page-backdrop);
+}
+
+/* A themed subtree inside the page (a receipt on a dark page) also resets the inherited text colour. */
+body [data-theme] {
+    color: var(--when-light, #111827) var(--when-dark, var(--ink));
+}
+
+/* Artwork that has a variant per theme, such as the logo wordmark. */
+.theme-light-only {
+    display: var(--when-light, revert-layer) var(--when-dark, none);
+}
+
+.theme-dark-only {
+    display: var(--when-light, none) var(--when-dark, revert-layer);
+}
+
+/*
+ * Tailwind utilities used by the views, themed per role: bg-white becomes the dark card surface
+ * while text-white on a solid button stays white. The light value is Tailwind's own palette colour,
+ * so light mode renders exactly as before. Inlined into each utility so the value resolves on the
+ * element using it, inside whichever theme encloses it.
+ */
+@theme inline {
+    --background-color-white: var(--when-light, var(--color-white)) var(--when-dark, var(--surface));
+    --background-color-slate-50: var(--when-light, var(--color-slate-50)) var(--when-dark, var(--surface-subtle));
+    --background-color-slate-100: var(--when-light, var(--color-slate-100)) var(--when-dark, var(--surface-muted));
+    --background-color-slate-800: var(--when-light, var(--color-slate-800)) var(--when-dark, var(--surface-control));
+    --background-color-slate-900: var(--when-light, var(--color-slate-900)) var(--when-dark, var(--surface-control));
+    --background-color-blue-50: var(--when-light, var(--color-blue-50)) var(--when-dark, var(--brand-soft));
+    --background-color-blue-100: var(--when-light, var(--color-blue-100)) var(--when-dark, var(--brand-soft-2));
+    --background-color-red-50: var(--when-light, var(--color-red-50)) var(--when-dark, var(--danger-soft));
+    --background-color-red-100: var(--when-light, var(--color-red-100)) var(--when-dark, var(--danger-soft-2));
+    --background-color-amber-50: var(--when-light, var(--color-amber-50)) var(--when-dark, var(--warning-soft));
+    --background-color-amber-100: var(--when-light, var(--color-amber-100)) var(--when-dark, var(--warning-soft-2));
+    --background-color-emerald-50: var(--when-light, var(--color-emerald-50)) var(--when-dark, var(--success-soft));
+    --background-color-emerald-100: var(--when-light, var(--color-emerald-100)) var(--when-dark, var(--success-soft-2));
+    --text-color-slate-400: var(--when-light, var(--color-slate-400)) var(--when-dark, var(--ink-faint));
+    --text-color-slate-500: var(--when-light, var(--color-slate-500)) var(--when-dark, var(--ink-muted));
+    --text-color-slate-600: var(--when-light, var(--color-slate-600)) var(--when-dark, var(--ink-4));
+    --text-color-slate-700: var(--when-light, var(--color-slate-700)) var(--when-dark, var(--ink-3));
+    --text-color-slate-800: var(--when-light, var(--color-slate-800)) var(--when-dark, var(--ink-2));
+    --text-color-slate-900: var(--when-light, var(--color-slate-900)) var(--when-dark, var(--ink));
+    --text-color-blue-700: var(--when-light, var(--color-blue-700)) var(--when-dark, var(--brand-ink));
+    --text-color-blue-800: var(--when-light, var(--color-blue-800)) var(--when-dark, var(--brand-ink-strong));
+    --text-color-blue-900: var(--when-light, var(--color-blue-900)) var(--when-dark, var(--brand-ink-strong));
+    --text-color-red-600: var(--when-light, var(--color-red-600)) var(--when-dark, var(--danger-ink));
+    --text-color-red-700: var(--when-light, var(--color-red-700)) var(--when-dark, var(--danger-ink-strong));
+    --text-color-red-800: var(--when-light, var(--color-red-800)) var(--when-dark, var(--danger-ink-strong));
+    --text-color-amber-800: var(--when-light, var(--color-amber-800)) var(--when-dark, var(--warning-ink-strong));
+    --text-color-amber-900: var(--when-light, var(--color-amber-900)) var(--when-dark, var(--warning-ink-strong));
+    --text-color-amber-950: var(--when-light, var(--color-amber-950)) var(--when-dark, var(--warning-ink-strong));
+    --text-color-emerald-800: var(--when-light, var(--color-emerald-800)) var(--when-dark, var(--success-ink));
+    --text-color-emerald-900: var(--when-light, var(--color-emerald-900)) var(--when-dark, var(--success-ink));
+    --border-color-slate-100: var(--when-light, var(--color-slate-100)) var(--when-dark, var(--line-soft));
+    --border-color-slate-200: var(--when-light, var(--color-slate-200)) var(--when-dark, var(--line-2));
+    --border-color-slate-300: var(--when-light, var(--color-slate-300)) var(--when-dark, var(--line-stronger));
+    --border-color-red-200: var(--when-light, var(--color-red-200)) var(--when-dark, var(--danger-line));
+    --border-color-red-300: var(--when-light, var(--color-red-300)) var(--when-dark, var(--danger-line-2));
+    --border-color-red-400: var(--when-light, var(--color-red-400)) var(--when-dark, var(--danger-line-2));
+    --border-color-amber-200: var(--when-light, var(--color-amber-200)) var(--when-dark, var(--warning-line));
+    --border-color-amber-300: var(--when-light, var(--color-amber-300)) var(--when-dark, var(--warning-line-2));
+    --border-color-emerald-200: var(--when-light, var(--color-emerald-200)) var(--when-dark, var(--success-line));
+    --ring-color-blue-100: var(--when-light, var(--color-blue-100)) var(--when-dark, var(--brand-ring));
+    --text-color-brand: var(--when-light, #0b56c9) var(--when-dark, var(--brand-ink));
+    --border-color-brand: var(--when-light, #0b56c9) var(--when-dark, var(--brand-line-strong));
+    --border-color-line: var(--when-light, #e7ebf0) var(--when-dark, var(--line));
+}

@@ -2822,6 +2822,20 @@ document.addEventListener('change', (event) => {
     }
 });
 
+// Theme picker on the profile page. The choice is a first-party cookie (see App\Enums\ThemePreference)
+// that the server reads when it renders <html data-theme>, so every later page is painted in the
+// chosen theme from the start; this page switches at once. "system" is resolved by CSS, which keeps
+// following the device's appearance setting without script.
+const THEME_CHOICES = ['light', 'dark', 'system'];
+document.addEventListener('change', (event) => {
+    const choice = event.target;
+    if (!(choice instanceof HTMLInputElement) || !choice.matches('[data-theme-choice]') || !choice.checked) return;
+    if (!THEME_CHOICES.includes(choice.value)) return;
+    document.documentElement.dataset.theme = choice.value;
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `inventra_theme=${choice.value}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+});
+
 // Receive Purchase: each line's quantity takes the step of the product chosen for it, whole numbers
 // for counted units and three decimal places for litres. ReceivePurchase enforces the same rule.
 document.addEventListener('change', (event) => {

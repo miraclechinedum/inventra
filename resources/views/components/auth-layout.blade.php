@@ -1,6 +1,6 @@
 @props(['title', 'eyebrow' => null, 'subtitle' => null])
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Enums\ThemePreference::fromRequest(request())->value }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>{{ $title }} · {{ config('app.name') }}</title>@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
 <body class="inventra-auth-page"><main class="inventra-auth-shell">
 <section class="inventra-auth-brand"><span class="inventra-auth-orb inventra-auth-orb-top"></span><span class="inventra-auth-orb inventra-auth-orb-bottom"></span>

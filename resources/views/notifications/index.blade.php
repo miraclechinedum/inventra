@@ -46,7 +46,7 @@
     </label>
     <button class="rounded-xl bg-slate-800 px-5 py-2 text-sm font-semibold text-white">Apply</button>
     @if($filters->isActive())
-        <a href="{{ route('notifications.index') }}" class="text-sm font-semibold text-[#0b56c9]">Clear filters</a>
+        <a href="{{ route('notifications.index') }}" class="text-sm font-semibold text-brand">Clear filters</a>
     @endif
 </form>
 <div class="mt-2 text-right"><x-filter-reset /></div>
@@ -62,7 +62,7 @@
                 @if($notification->read_at === null)<span class="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">Unread</span>@endif
                 @if($notification->acknowledged_at !== null)<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">Acknowledged</span>@endif
             </p>
-            <h3 class="mt-2 font-semibold"><a class="text-[#0b56c9]" href="{{ route('notifications.show', $notification) }}">{{ $notification->alert->title }}</a></h3>
+            <h3 class="mt-2 font-semibold"><a class="text-brand" href="{{ route('notifications.show', $notification) }}">{{ $notification->alert->title }}</a></h3>
             <p class="mt-1 text-sm text-slate-600">{{ $notification->alert->message }}</p>
             <p class="mt-1 text-xs text-slate-500">
                 {{ $notification->alert->subject_label_snapshot }} ·

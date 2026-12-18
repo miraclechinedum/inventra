@@ -6,7 +6,7 @@
     a public directory.
 --}}
 @if($url)
-<img src="{{ $url }}" alt="{{ $label }}" loading="lazy" {{ $attributes->class([$size, $rounded, 'border border-[#e7ebf0] bg-white object-cover']) }}>
+<img src="{{ $url }}" alt="{{ $label }}" loading="lazy" {{ $attributes->class([$size, $rounded, 'border border-line bg-white object-cover']) }}>
 @else
-<span role="img" aria-label="No image for {{ $label }}" {{ $attributes->class([$size, $rounded, 'flex shrink-0 items-center justify-center border border-[#e7ebf0] bg-slate-100 text-xs font-bold uppercase tracking-wide text-slate-500']) }}>{{ \App\Support\Initials::from($label) }}</span>
+<span role="img" aria-label="No image for {{ $label }}" {{ $attributes->class([$size, $rounded, 'flex shrink-0 items-center justify-center border border-line bg-slate-100 text-xs font-bold uppercase tracking-wide text-slate-500']) }}>{{ \App\Support\Initials::from($label) }}</span>
 @endif
