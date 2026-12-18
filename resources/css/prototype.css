@@ -12,9 +12,9 @@
 .inventra-nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 16px; gap: 16px; scrollbar-width: thin; }
 .inventra-nav-group > p { margin: 0 12px 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: #94a3b8; }
 .inventra-nav-item { height: auto; min-height: 39px; margin: 2px 0; font-size: 13px; flex-shrink: 0; }
-.inventra-nav-item img { opacity: .72; flex: none; }
+.inventra-nav-icon { opacity: .72; }
 .inventra-nav-item.is-active { box-shadow: inset 3px 0 #1d4ed8; background: #eef4ff; }
-.inventra-nav-item.is-active img { opacity: 1; }
+.inventra-nav-item.is-active .inventra-nav-icon { opacity: 1; }
 .inventra-user-card { flex: none; margin: 12px; padding: 12px; background: #f8fafc; }
 .inventra-avatar { flex: none; }
 .inventra-logout { width: 32px; height: 36px; display: grid; place-items: center; border-radius: 8px; }

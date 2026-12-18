@@ -71,7 +71,7 @@
                 <div class="inventra-nav-group"><p>{{ $group }}</p>
                     @foreach($items as [$route, $match, $label, $icon])
                         <a href="{{ route($route) }}" @class(['inventra-nav-item', 'is-active' => request()->routeIs($match)]) @if(request()->routeIs($match)) aria-current="page" @endif title="{{ $label }}">
-                            <img src="{{ asset('images/figma/icon-'.$icon.'.svg') }}" alt=""><span>{{ $label }}</span>
+                            <span class="inventra-nav-icon inventra-nav-icon--{{ $icon }}" aria-hidden="true"></span><span>{{ $label }}</span>
                             @if($route === 'notifications.index' && $unreadAlerts !== '')<span class="inventra-nav-badge">{{ $unreadAlerts }}</span>@endif
                         </a>
                     @endforeach
