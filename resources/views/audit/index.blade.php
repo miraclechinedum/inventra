@@ -1,13 +1,13 @@
-<x-app-layout title="Audit trail"><div><h2 class="text-2xl font-bold">Audit trail</h2><p class="text-slate-500">Append-only record of business mutations · {{ $filters->from }} through {{ $filters->to }} inclusive · {{ config('business.timezone') }}</p></div>
+<x-app-layout title="Audit trail"><x-page-header title="Audit trail" :description="'Append-only record of business mutations · '.$filters->from.' through '.$filters->to.' inclusive · '.config('business.timezone')" />
 
-<form method="GET" class="ui-filter-bar mt-6 grid gap-3 rounded-2xl border bg-white p-4 md:grid-cols-3 lg:grid-cols-6">
-<label class="text-sm">From<input aria-label="From date" class="mt-1 w-full rounded-xl border-slate-300" type="date" name="from" value="{{ $filters->from }}"></label>
-<label class="text-sm">To<input aria-label="To date" class="mt-1 w-full rounded-xl border-slate-300" type="date" name="to" value="{{ $filters->to }}"></label>
-<label class="text-sm">Actor<select aria-label="Actor" class="mt-1 w-full rounded-xl border-slate-300" name="actor"><option value="">All actors</option>@foreach($actorOptions as $actor)<option value="{{ $actor->id }}" @selected($filters->actor == $actor->id)>{{ $actor->name }}</option>@endforeach</select></label>
-<label class="text-sm">Event<select aria-label="Event" class="mt-1 w-full rounded-xl border-slate-300" name="event"><option value="">All events</option>@foreach($eventOptions as $event)<option value="{{ $event }}" @selected($filters->event === $event)>{{ str($event)->replace('_',' ')->title() }}</option>@endforeach</select></label>
-<label class="text-sm">Subject<select aria-label="Subject type" class="mt-1 w-full rounded-xl border-slate-300" name="subject_type"><option value="">All subjects</option>@foreach($subjectTypes as $type)<option value="{{ $type }}" @selected($filters->subjectType === $type)>{{ str($type)->replace('_',' ')->title() }}</option>@endforeach</select></label>
-<label class="text-sm">Search<input aria-label="Search records" class="mt-1 w-full rounded-xl border-slate-300" type="text" name="search" value="{{ $filters->search }}" placeholder="SALE-000123, CUST-000040, SKU, actor"></label>
-<button class="self-end rounded-xl bg-slate-800 px-4 py-3 text-white md:col-span-3 lg:col-span-1">Apply</button></form>
+<form method="GET" class="ui-filter-bar ui-filter-flow">
+<div class="ui-field is-date"><label class="ui-field-label" for="from">From</label><input id="from" type="date" name="from" value="{{ $filters->from }}"></div>
+<div class="ui-field is-date"><label class="ui-field-label" for="to">To</label><input id="to" type="date" name="to" value="{{ $filters->to }}"></div>
+<div class="ui-field"><label class="ui-field-label" for="actor">Actor</label><select id="actor" name="actor"><option value="">All actors</option>@foreach($actorOptions as $actor)<option value="{{ $actor->id }}" @selected($filters->actor == $actor->id)>{{ $actor->name }}</option>@endforeach</select></div>
+<div class="ui-field"><label class="ui-field-label" for="event">Event</label><select id="event" name="event"><option value="">All events</option>@foreach($eventOptions as $event)<option value="{{ $event }}" @selected($filters->event === $event)>{{ str($event)->replace('_',' ')->title() }}</option>@endforeach</select></div>
+<div class="ui-field"><label class="ui-field-label" for="subject_type">Subject</label><select id="subject_type" name="subject_type"><option value="">All subjects</option>@foreach($subjectTypes as $type)<option value="{{ $type }}" @selected($filters->subjectType === $type)>{{ str($type)->replace('_',' ')->title() }}</option>@endforeach</select></div>
+<div class="ui-field is-search"><label class="ui-field-label" for="search">Search</label><input id="search" type="text" name="search" value="{{ $filters->search }}" placeholder="SALE-000123, CUST-000040, SKU, actor"></div>
+<button type="submit" class="ui-button">Apply</button></form>
 <div class="mt-2 text-right"><x-filter-reset /></div>
 @error('from')<p class="mt-2 text-red-700">{{ $message }}</p>@enderror
 

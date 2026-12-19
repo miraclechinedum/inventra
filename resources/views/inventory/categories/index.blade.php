@@ -14,7 +14,7 @@
     </div>
 
     <form class="ui-filter-bar ui-filter-flow" method="GET">
-        <div class="ui-field">
+        <div class="ui-field is-search">
             <label class="ui-field-label" for="search">Search</label>
             <input type="search" id="search" name="search" value="{{ $search }}" placeholder="Category name">
         </div>
@@ -26,7 +26,7 @@
                 <option value="inactive" @selected($status === 'inactive')>Inactive</option>
             </select>
         </div>
-        <button type="submit" class="ui-button ui-button-primary">Filter</button>
+        <button type="submit" class="ui-button">Filter</button>
     </form>
     <div class="mt-2 text-right"><x-filter-reset /></div>
 

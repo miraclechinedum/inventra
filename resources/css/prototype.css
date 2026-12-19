@@ -33,15 +33,24 @@
 .inventra-content h1.text-3xl, .inventra-content > div h2.text-2xl, .ui-page-header h2 { font-size: 27px; line-height: 1.25; letter-spacing: -.7px; font-weight: 750; color: var(--ink); }
 .inventra-content h3, .inventra-content h4 { letter-spacing: -.15px; }
 .ui-page-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
-.ui-page-description { color: var(--ui-muted); margin-top: 8px; max-width: 760px; line-height: 1.6; }
+.ui-page-description { margin-top: 6px; color: var(--ui-muted); font-size: 14px; line-height: 1.5; text-wrap: pretty; }
 .ui-eyebrow { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); font-weight: 700; margin-bottom: 7px; }
 .ui-page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+/* Secondary header actions match the primary action beside them. */
+.ui-page-actions .ui-button { min-height: 42px; padding-block: 0; }
 .inventra-content :is(section, article, aside, div, a, form).rounded-2xl { border-color: var(--ui-border); border-radius: var(--ui-radius); }
 .inventra-content :is(section, article, aside, div).bg-white.rounded-2xl { box-shadow: 0 2px 3px #0f172a03; }
 .inventra-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea) {
-    min-width: 0; max-width: 100%; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 10px 12px; background-color: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px;
+    min-width: 0; max-width: 100%; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 10px 12px; background-color: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 400;
 }
-.inventra-content select { padding-right: 30px; }
+/* Selects paint one chevron instead of the native arrow, which every browser places differently and
+   which, inside the shared 12px padding above, drew over the text or past the border. The selector
+   matches the rule above in specificity, so it wins by order. */
+.inventra-content select:not([multiple]):not([size]):not([hidden]) {
+    appearance: none; padding-right: 36px; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
 .inventra-content input::placeholder, .inventra-content textarea::placeholder { color: var(--ink-faint); }
 .inventra-content :is(input, select, textarea):focus-visible { outline: 3px solid var(--brand-line); border-color: var(--when-light, #2563eb) var(--when-dark, var(--brand-line-strong)); outline-offset: 1px; }
 .inventra-content label { color: var(--ink-4); font-size: 12px; font-weight: 550; }
@@ -248,7 +257,8 @@ body.inventra-auth-page .inventra-auth-shell {
 .ui-table-footer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-left: auto; }
 .ui-per-page { display: flex; align-items: center; gap: 8px; }
 .ui-per-page label { color: var(--ui-muted); font-size: 12px; white-space: nowrap; }
-.ui-per-page select { min-height: 34px; padding: 0 28px 0 10px; border: 1px solid var(--ui-border); border-radius: 8px; background-color: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; }
+/* Matches the shared select rule's specificity so the compact footer size actually applies. */
+.inventra-content .ui-per-page select:not([multiple]):not([size]) { width: auto; height: 36px; min-height: 36px; padding: 0 30px 0 12px; border: 1px solid var(--ui-border); border-radius: 8px; background-color: var(--surface); background-position: right 9px center; background-size: 14px; color: var(--ink); font-size: 13px; font-weight: 500; }
 .ui-per-page select:focus-visible { border-color: var(--brand-line-strong); outline: 2px solid var(--brand-line); outline-offset: 0; }
 
 /* Operable by keyboard, and by pointer if the delegated auto-submit listener never runs. */
@@ -512,12 +522,19 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 
 /* Filter bars flow rather than assume a fixed column count: several of them render a different
    number of controls depending on what the viewer is allowed to filter by. */
+/* Every listing uses this one pattern: labelled fields in a wrapping row, a free-text search that
+   takes the spare width, compact date fields that never stretch across the bar, and a submit button
+   at the controls' height. */
 .ui-filter-flow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
-.ui-filter-flow > .ui-field { flex: 1 1 170px; min-width: 0; }
-.ui-filter-flow > .ui-field:first-child { flex: 2 1 260px; }
-.inventra-content .ui-filter-flow > button { flex: none; align-self: flex-end; }
+.ui-filter-flow > .ui-field { flex: 1 1 140px; min-width: 0; }
+.ui-filter-flow > .ui-field.is-search { flex: 2 1 200px; }
+.ui-filter-flow > .ui-field.is-date { flex: 1 1 140px; max-width: 180px; }
+/* The auto margin is inert while the button shares a row with growing fields, and keeps it on the
+   right when a narrower screen wraps it onto a row of its own. */
+.inventra-content .ui-filter-flow > button { flex: none; align-self: flex-end; height: 44px; min-width: 88px; margin-left: auto; padding: 0 18px; }
 @media (max-width: 639px) {
-    .ui-filter-flow > .ui-field, .ui-filter-flow > .ui-field:first-child { flex-basis: 100%; }
+    .ui-filter-flow > .ui-field, .ui-filter-flow > .ui-field.is-search { flex-basis: 100%; }
+    .ui-filter-flow > .ui-field.is-date { flex: 1 1 calc(50% - 6px); max-width: none; }
     .inventra-content .ui-filter-flow > button { width: 100%; }
 }
 
@@ -631,7 +648,9 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .ui-sale-form { margin-top: 22px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); }
 .ui-sale-panel-section { padding: 20px 26px; border-bottom: 1px solid var(--when-light, #eef2f7) var(--when-dark, var(--line-soft)); }
 .ui-sale-section-label { margin-bottom: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); }
-.ui-sale-field-heading { display: block; margin-bottom: 9px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+/* One heading style for the h2 and the labels in the payment area; it has to outrank the generic
+   `.inventra-content label` rule, which previously restyled only the labels. */
+.inventra-content .ui-sale-field-heading { display: block; margin: 0 0 8px; color: var(--ink-4); font-size: 12px; font-weight: 600; line-height: 18px; }
 
 /* Chosen buyer. Registered customer and walk-in share the slot: a sale has one buyer identity. */
 .ui-sale-chip { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--brand-line); border-radius: 11px; background: var(--brand-wash); }
@@ -664,7 +683,7 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
    column is sized to hold the stepper itself rather than guessed at, which keeps
    it under its header instead of drifting. */
 .ui-sale-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 140px 140px 40px; align-items: center; gap: 24px; padding: 14px 0; }
-.ui-sale-head { padding: 0 0 11px; border-bottom: 1px solid var(--when-light, #eef2f7) var(--when-dark, var(--line-soft)); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); }
+.ui-sale-head { padding: 0 0 11px; border-bottom: 1px solid var(--when-light, #eef2f7) var(--when-dark, var(--line-soft)); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
 .ui-sale-row:not(.ui-sale-head) { border-bottom: 1px solid var(--line-soft); }
 .ui-sale-cell { min-width: 0; font-size: 14px; }
 .ui-sale-head span:nth-child(2) { text-align: center; }
@@ -677,16 +696,25 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .ui-sale-product-button:hover { border-color: var(--brand-line-2); }
 .ui-sale-product-name { font-size: 14px; font-weight: 500; }
 .ui-sale-product-sku { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; color: var(--ui-muted); }
-.ui-sale-product-empty { font-size: 14px; color: var(--ink-faint); }
+/* Reads as an input placeholder: left-aligned and regular weight, where the shared button rule
+   would otherwise centre it and make it semibold. 44px matches the quantity stepper. */
+.inventra-content .ui-sale-product-button { align-items: flex-start; min-height: 44px; font-weight: 400; }
+.ui-sale-product-empty { font-size: 13px; font-weight: 400; color: var(--ink-faint); }
 .ui-sale-stock-warning { margin-top: 6px; color: var(--danger-ink-strong); font-size: 12px; font-weight: 600; }
 /* Fills its column so the control lines up with the QTY header above it. */
 .ui-sale-stepper { width: 100%; max-width: none; }
 .ui-sale-add-line { margin-top: 14px; gap: 7px; border: 0; padding: 0; background: none; color: var(--brand-ink); font-size: 14px; font-weight: 600; }
 .ui-sale-add-line:hover { text-decoration: underline; background: none; }
 
-/* Payment status, sale date and total. Two columns, as in the design. */
-.ui-sale-payment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
-.ui-sale-payment-main, .ui-sale-payment-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* Payment status, amount paid, sale date and total as one two-by-two grid, so each pair shares a
+   row: the segmented control lines up with the date input and the total with the amount input.
+   Source order (status, amount, date, total) is the keyboard order and the stacked mobile order. */
+.ui-sale-payment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "status date" "amount total"; gap: 20px 26px; align-items: start; }
+.ui-sale-payment > * { min-width: 0; }
+.ui-sale-payment-status { grid-area: status; }
+.ui-sale-amount { grid-area: amount; }
+.ui-sale-payment-date { grid-area: date; }
+.ui-sale-payment-total { grid-area: total; padding-top: 26px; }
 
 /* Full-width segmented control. Three equal buttons; the chosen one is solid blue. */
 .ui-segment { display: flex; width: 100%; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); overflow: hidden; }
@@ -694,9 +722,12 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .ui-segment-option:last-child { border-right: 0; }
 .ui-segment-option:hover { background: var(--surface-subtle); }
 .ui-segment-option.is-active { background: var(--inventra-primary, #1d4ed8); color: #fff; font-weight: 600; }
+/* 42px plus the group's border matches the 44px inputs beside and below it. */
+.inventra-content .ui-segment-option { min-height: 42px; font-size: 13px; font-weight: 500; }
+.inventra-content .ui-segment-option.is-active { font-weight: 600; }
 .ui-segment-option.is-active:hover { background: #1e40af; }
 
-.ui-sale-amount .inventra-input, .ui-sale-payment-side .inventra-input { margin-top: 0; }
+.ui-sale-payment .inventra-input { margin-top: 0; }
 .ui-sale-balance { margin-top: 8px; font-size: 13px; font-weight: 500; }
 .ui-sale-balance.is-paid { color: var(--success-ink); }
 .ui-sale-balance.is-partial { color: var(--warning-ink); }
@@ -704,10 +735,10 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .ui-sale-date-readout { margin-top: 7px; font-size: 12px; color: var(--ui-muted); }
 
 /* The single figure the operator commits to. */
-.ui-sale-total-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 4px; padding: 18px 20px; border-radius: 10px; background: var(--surface-subtle); }
+.ui-sale-total-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--surface-subtle); }
 .ui-sale-total-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-muted); }
 .ui-sale-total-value { font-size: 18px; font-weight: 700; color: var(--ink); }
-.ui-sale-total-discount { font-size: 12px; color: var(--success-ink); }
+.ui-sale-total-discount { margin-top: 8px; font-size: 12px; color: var(--success-ink); }
 
 /* Footer bar: discount on the left, cancel and the primary action on the right. */
 .ui-sale-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 26px; }
@@ -823,7 +854,8 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
    payment column and the date/total column stack; the footer actions go
    full-width so they stay reachable with a thumb. */
 @media (max-width: 900px) {
-    .ui-sale-payment { grid-template-columns: 1fr; gap: 18px; }
+    .ui-sale-payment { grid-template-columns: 1fr; grid-template-areas: "status" "amount" "date" "total"; gap: 18px; }
+    .ui-sale-payment-total { padding-top: 0; }
     .ui-sale-panel-section { padding: 18px; }
     .ui-sale-row { grid-template-columns: minmax(0, 1fr) 40px; gap: 12px; padding: 16px 0; }
     .ui-sale-head { display: none; }
@@ -2212,12 +2244,6 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .sr-head-body p { font-size: 13px; color: var(--ink-muted); }
 .sr-add { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 
-.sr-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-.sr-filters :is(input, select) { height: 42px; padding: 0 14px; border: 1px solid var(--ui-border, #e6eaf1); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; }
-.sr-filters input { flex: 1 1 240px; min-width: 0; }
-.sr-filters :is(input, select):focus { outline: 0; border-color: var(--when-light, #2547d0) var(--when-dark, var(--brand-line-strong)); box-shadow: 0 0 0 3px var(--brand-glow); }
-.sr-filters > button[type="submit"] { height: 42px; padding: 0 18px; border: 1px solid var(--ui-border, #e6eaf1); border-radius: 10px; background: var(--surface); color: var(--ink-3); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.sr-filters > button[type="submit"]:hover { background: var(--surface-subtle); }
 
 .sr-table-wrap { border: 1px solid var(--ui-border, #e6eaf1); border-radius: 14px; background: var(--surface); overflow-x: auto; }
 .sr-table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
@@ -2272,8 +2298,6 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 @media (max-width: 720px) {
     .sr-head { flex-wrap: wrap; }
     .sr-add { width: 100%; justify-content: center; }
-    .sr-filters > * { flex: 1 1 100%; }
-    .sr-filters :is(input, select), .sr-filters > button[type="submit"] { width: 100%; }
 }
 
 /* ── Dashboard + navbar search/notifications ────────────────────────────────
@@ -2394,7 +2418,7 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .topbar-search-field > svg { position: absolute; top: 50%; left: 13px; transform: translateY(-50%); color: var(--ink-faint); pointer-events: none; }
 /* Matches the layout-wide input rule's specificity (0,4,1) so the icon gutter survives. */
 .inventra-content .topbar-search .topbar-search-field > input:not([type=hidden]),
-.topbar-search .topbar-search-field > input:not([type=hidden]) { width: 100%; height: 40px; min-height: 40px; padding: 0 14px 0 38px; border: 1px solid var(--ui-border, #e6eaf1); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; }
+.topbar-search .topbar-search-field > input:not([type=hidden]) { width: 100%; height: 40px; min-height: 40px; padding: 0 14px 0 38px; border: 1px solid var(--ui-border, #e6eaf1); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }
 .topbar-search-field > input:focus { outline: 0; border-color: var(--when-light, #2547d0) var(--when-dark, var(--brand-line-strong)); box-shadow: 0 0 0 3px var(--brand-glow); }
 .topbar-search-field > input::-webkit-search-cancel-button { display: none; }
 

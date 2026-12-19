@@ -16,7 +16,7 @@
     </div>
 
     <form method="GET" class="ui-filter-bar ui-filter-flow">
-        <div class="ui-field">
+        <div class="ui-field is-search">
             <label class="ui-field-label" for="search">Search</label>
             <input type="search" id="search" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}" placeholder="Search by product name or SKU">
         </div>
@@ -47,7 +47,7 @@
                 </select>
             </div>
         @endif
-        <button type="submit" class="ui-button ui-button-primary">Filter</button>
+        <button type="submit" class="ui-button">Filter</button>
     </form>
     <div class="mt-2 text-right"><x-filter-reset /></div>
 

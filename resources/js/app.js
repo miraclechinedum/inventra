@@ -571,13 +571,13 @@ Alpine.data('recordSale', () => ({
         };
         this.productResults = this.products;
         this.customerResults = this.customers;
-        this.restore(this.readJson(data.restored));
+        this.restore(this.readObject(data.restored));
 
         // A customer carried in from their profile, chosen only when there is nothing to restore:
         // a rejected submission's own entries always win, so arriving from a profile never
         // overwrites what the operator had already typed.
-        const preselected = this.readJson(data.preselected);
-        if (preselected && !this.customer && !this.isWalkIn) {
+        const preselected = this.readObject(data.preselected);
+        if (preselected && !this.customer && !this.walkIn) {
             this.chooseCustomer(preselected);
         }
 
@@ -712,6 +712,13 @@ Alpine.data('recordSale', () => ({
 
     readJson(raw) {
         try { return JSON.parse(raw || '[]'); } catch (error) { return []; }
+    },
+
+    // A single optional record arrives as an empty attribute when absent. readJson falls back to an
+    // empty list, which is truthy, so it would read as a record and show a blank buyer.
+    readObject(raw) {
+        const value = this.readJson(raw);
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
     },
 
     // ── Money ───────────────────────────────────────────────────────────────────────────────────

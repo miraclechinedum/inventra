@@ -197,9 +197,9 @@
                 @error('products.*.quantity')<p class="inventra-field-error">{{ $message }}</p>@enderror
             </section>
 
-            {{-- ── Payment status, sale date and total ─────────────────────────────────────── --}}
+            {{-- ── Payment status, amount paid, sale date and total ────────────────────────── --}}
             <section class="ui-sale-panel-section ui-sale-payment">
-                <div class="ui-sale-payment-main">
+                <div class="ui-sale-payment-status">
                     <h2 class="ui-sale-field-heading" id="payment-status-label">Payment status</h2>
 
                     {{-- Three real buttons filling the row. The chosen one is solid blue, as in the
@@ -215,40 +215,39 @@
                             >{{ $label }}</button>
                         @endforeach
                     </div>
-
-                    <div class="ui-sale-amount">
-                        <label class="ui-sale-field-heading" for="amount_paid">Amount paid (&#8358;)</label>
-                        <input id="amount_paid" name="amount_paid" class="inventra-input" inputmode="decimal"
-                               placeholder="Add amount paid.."
-                               x-model="amountInput" x-bind:readonly="paymentChoice !== 'partial'">
-                        @error('amount_paid')<p class="inventra-field-error">{{ $message }}</p>@enderror
-
-                        {{-- Wording follows the chosen state, so an unpaid sale never reads as if
-                             money was taken. --}}
-                        <p class="ui-sale-balance is-paid" x-cloak x-show="paymentChoice === 'paid' && !overpaying" role="status">
-                            Paid in full · <span x-text="money(totalKobo)"></span>
-                        </p>
-                        <p class="ui-sale-balance is-partial" x-cloak x-show="paymentChoice === 'partial' && !overpaying" role="status">
-                            Balance: <span x-text="money(balanceKobo)"></span>
-                        </p>
-                        <p class="ui-sale-balance is-unpaid" x-cloak x-show="paymentChoice === 'unpaid'" role="status">
-                            Balance owed · <span x-text="money(totalKobo)"></span>
-                        </p>
-                        <p class="inventra-field-error" x-cloak x-show="overpaying">Amount paid cannot be more than the sale total.</p>
-                    </div>
-
                 </div>
 
-                <div class="ui-sale-payment-side">
-                    <div>
-                        <label class="ui-sale-field-heading" for="sale_date">Sale date</label>
-                        <input id="sale_date" name="sale_date" type="date" class="inventra-input"
-                               max="{{ $today }}" x-model="saleDate" x-on:change="dateChanged" required>
-                        <p class="ui-sale-date-readout" x-cloak x-show="saleDate" x-text="saleDateLabel"></p>
-                        <p class="inventra-field-error" x-cloak x-show="futureDate">A sale cannot be dated in the future.</p>
-                        @error('sale_date')<p class="inventra-field-error">{{ $message }}</p>@enderror
-                    </div>
+                <div class="ui-sale-amount">
+                    <label class="ui-sale-field-heading" for="amount_paid">Amount paid (&#8358;)</label>
+                    <input id="amount_paid" name="amount_paid" class="inventra-input" inputmode="decimal"
+                           placeholder="Add amount paid.."
+                           x-model="amountInput" x-bind:readonly="paymentChoice !== 'partial'">
+                    @error('amount_paid')<p class="inventra-field-error">{{ $message }}</p>@enderror
 
+                    {{-- Wording follows the chosen state, so an unpaid sale never reads as if
+                         money was taken. --}}
+                    <p class="ui-sale-balance is-paid" x-cloak x-show="paymentChoice === 'paid' && !overpaying" role="status">
+                        Paid in full · <span x-text="money(totalKobo)"></span>
+                    </p>
+                    <p class="ui-sale-balance is-partial" x-cloak x-show="paymentChoice === 'partial' && !overpaying" role="status">
+                        Balance: <span x-text="money(balanceKobo)"></span>
+                    </p>
+                    <p class="ui-sale-balance is-unpaid" x-cloak x-show="paymentChoice === 'unpaid'" role="status">
+                        Balance owed · <span x-text="money(totalKobo)"></span>
+                    </p>
+                    <p class="inventra-field-error" x-cloak x-show="overpaying">Amount paid cannot be more than the sale total.</p>
+                </div>
+
+                <div class="ui-sale-payment-date">
+                    <label class="ui-sale-field-heading" for="sale_date">Sale date</label>
+                    <input id="sale_date" name="sale_date" type="date" class="inventra-input"
+                           max="{{ $today }}" x-model="saleDate" x-on:change="dateChanged" required>
+                    <p class="ui-sale-date-readout" x-cloak x-show="saleDate" x-text="saleDateLabel"></p>
+                    <p class="inventra-field-error" x-cloak x-show="futureDate">A sale cannot be dated in the future.</p>
+                    @error('sale_date')<p class="inventra-field-error">{{ $message }}</p>@enderror
+                </div>
+
+                <div class="ui-sale-payment-total">
                     {{-- The one figure the operator commits to. Subtotal is not shown here: with no
                          discount it merely repeats this line, and when a discount is approved the
                          cart modal is where the breakdown belongs. --}}

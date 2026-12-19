@@ -133,6 +133,14 @@ body { color:var(--inventra-text); }
 .inventra-auth-page .inventra-register-form .inventra-register-row>.inventra-login-field{min-width:0}
 @media (max-width:639px){.inventra-auth-page .inventra-register-form .inventra-register-row{grid-template-columns:minmax(0,1fr)}}
 
+/* Public signup typography: six fields plus two section headings make a long form, so values,
+   placeholders, labels and headings step down in size and weight to keep it light. Scoped to the
+   signup form so sign-in and in-app forms keep their own scale. Heights and icons are unchanged. */
+.inventra-auth-page .inventra-register-form .inventra-login-field>span:first-child{font-size:12px;font-weight:500}
+.inventra-auth-page .inventra-register-form .inventra-login-control input{font-size:14px;font-weight:400}
+.inventra-auth-page .inventra-register-form .inventra-login-control input::placeholder{font-size:14px;font-weight:400}
+.inventra-auth-page .inventra-register-form .inventra-auth-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em}
+
 /* Public signup on shorter desktop/laptop screens (e.g. 1366x768): its form is longer than
    sign-in's, so its rhythm tightens slightly — inputs keep their height — rather than scroll.
    `body.` matches the specificity of prototype.css's own short-height sign-in rules. */

@@ -37,25 +37,34 @@
         </div>
 
         {{-- The existing filter strip, unchanged in behaviour. --}}
-        <form method="GET" class="sr-filters">
-            <input aria-label="Search staff" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}" placeholder="Name, email, or phone">
-            <select aria-label="Role" name="role" data-table-control>
-                <option value="">All roles</option>
-                @foreach (\App\Enums\UserRole::cases() as $role)
-                    <option value="{{ $role->value }}" @selected(request('role') === $role->value)>{{ $role->label() }}</option>
-                @endforeach
-            </select>
-            <select aria-label="Status" name="status" data-table-control>
-                <option value="">All statuses</option>
-                @foreach (\App\Enums\UserStatus::cases() as $status)
-                    <option value="{{ $status->value }}" @selected(request('status') === $status->value)>{{ ucfirst($status->value) }}</option>
-                @endforeach
-            </select>
-            <button type="submit">Apply</button>
-            <x-filter-reset />
+        <form method="GET" class="ui-filter-bar ui-filter-flow">
+            <div class="ui-field is-search">
+                <label class="ui-field-label" for="search">Search staff</label>
+                <input id="search" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}" placeholder="Name, email, or phone">
+            </div>
+            <div class="ui-field">
+                <label class="ui-field-label" for="role">Role</label>
+                <select id="role" name="role" data-table-control>
+                    <option value="">All roles</option>
+                    @foreach (\App\Enums\UserRole::cases() as $role)
+                        <option value="{{ $role->value }}" @selected(request('role') === $role->value)>{{ $role->label() }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="ui-field">
+                <label class="ui-field-label" for="status">Status</label>
+                <select id="status" name="status" data-table-control>
+                    <option value="">All statuses</option>
+                    @foreach (\App\Enums\UserStatus::cases() as $status)
+                        <option value="{{ $status->value }}" @selected(request('status') === $status->value)>{{ ucfirst($status->value) }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <button type="submit" class="ui-button">Apply</button>
         </form>
+        <div class="mt-2 text-right"><x-filter-reset /></div>
 
-        <div class="sr-table-wrap">
+        <div class="sr-table-wrap mt-4">
             <table class="sr-table">
                 <thead>
                     <tr>

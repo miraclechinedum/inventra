@@ -1,57 +1,57 @@
 <x-app-layout title="Notifications">
-<div class="flex flex-wrap items-start justify-between gap-4">
-    <div>
-        <h2 class="text-2xl font-bold">Notifications</h2>
-        <p class="text-slate-500">Operational alerts delivered to you. Alerts resolve themselves when the underlying condition clears.</p>
-    </div>
+<x-page-header title="Notifications" description="Operational alerts delivered to you. Alerts resolve themselves when the underlying condition clears.">
     @if($unreadCount > 0)
         <form method="POST" action="{{ route('notifications.read-all') }}">@csrf
-            <button class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">Mark all as read</button>
+            <button class="ui-button">Mark all as read</button>
         </form>
     @endif
-</div>
+</x-page-header>
 
-<form method="GET" action="{{ route('notifications.index') }}" class="ui-filter-bar mt-6 flex flex-wrap items-end gap-3 rounded-2xl border bg-white p-4">
-    <label class="text-sm">Status
-        <select aria-label="Status" name="status" class="mt-1 block rounded-xl border-slate-300">
+<form method="GET" action="{{ route('notifications.index') }}" class="ui-filter-bar ui-filter-flow">
+    <div class="ui-field">
+        <label class="ui-field-label" for="filter-status">Status</label>
+        <select id="filter-status" name="status">
             <option value="">All</option>
             @foreach(\App\Enums\OperationalAlertStatus::cases() as $case)
                 <option value="{{ $case->value }}" @selected($filters->status === $case->value)>{{ $case->label() }}</option>
             @endforeach
         </select>
-    </label>
-    <label class="text-sm">Read state
-        <select aria-label="Read" name="read" class="mt-1 block rounded-xl border-slate-300">
+    </div>
+    <div class="ui-field">
+        <label class="ui-field-label" for="filter-read">Read state</label>
+        <select id="filter-read" name="read">
             <option value="">All</option>
             @foreach(['unread' => 'Unread', 'read' => 'Read', 'acknowledged' => 'Acknowledged'] as $value => $label)
                 <option value="{{ $value }}" @selected($filters->readState === $value)>{{ $label }}</option>
             @endforeach
         </select>
-    </label>
-    <label class="text-sm">Severity
-        <select aria-label="Severity" name="severity" class="mt-1 block rounded-xl border-slate-300">
+    </div>
+    <div class="ui-field">
+        <label class="ui-field-label" for="filter-severity">Severity</label>
+        <select id="filter-severity" name="severity">
             <option value="">All</option>
             @foreach(\App\Enums\OperationalAlertSeverity::cases() as $case)
                 <option value="{{ $case->value }}" @selected($filters->severity === $case->value)>{{ $case->label() }}</option>
             @endforeach
         </select>
-    </label>
-    <label class="text-sm">Type
-        <select aria-label="Type" name="type" class="mt-1 block rounded-xl border-slate-300">
+    </div>
+    <div class="ui-field">
+        <label class="ui-field-label" for="filter-type">Type</label>
+        <select id="filter-type" name="type">
             <option value="">All</option>
             @foreach(\App\Enums\OperationalAlertType::cases() as $case)
                 <option value="{{ $case->value }}" @selected($filters->type === $case->value)>{{ $case->label() }}</option>
             @endforeach
         </select>
-    </label>
-    <button class="rounded-xl bg-slate-800 px-5 py-2 text-sm font-semibold text-white">Apply</button>
+    </div>
+    <button type="submit" class="ui-button">Apply</button>
     @if($filters->isActive())
-        <a href="{{ route('notifications.index') }}" class="text-sm font-semibold text-brand">Clear filters</a>
+        <a href="{{ route('notifications.index') }}" class="inline-flex h-11 items-center text-sm font-semibold text-brand">Clear filters</a>
     @endif
 </form>
 <div class="mt-2 text-right"><x-filter-reset /></div>
 
-<div class="mt-6 overflow-hidden rounded-2xl border bg-white">
+<div class="mt-4 overflow-hidden rounded-2xl border bg-white">
 @forelse($notifications as $notification)
     <article class="flex flex-wrap items-start justify-between gap-4 border-b p-5 last:border-b-0 {{ $notification->read_at === null ? 'bg-blue-50/40' : '' }}">
         <div class="min-w-0 flex-1">
