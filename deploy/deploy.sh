@@ -55,7 +55,7 @@ count_lines() { if [ -z "$1" ]; then echo 0; else printf '%s\n' "$1" | wc -l | t
 info "Application files to add or replace: $(count_lines "$app_changes")"
 info "Public files to add or replace: $(count_lines "$public_changes")"
 if [ -n "$app_changes$public_changes" ]; then
-    printf '%s\n%s\n' "$app_changes" "$public_changes" | sed '/^$/d' | awk '{print "    " $2}' | head -n 40
+    printf '%s\n%s\n' "$app_changes" "$public_changes" | sed '/^$/d' | awk 'NR <= 40 { print "    " $2 }'
     [ "$(( $(count_lines "$app_changes") + $(count_lines "$public_changes") ))" -le 40 ] || echo "    ... (full list in $log_file)"
     printf '%s\n%s\n' "$app_changes" "$public_changes" >> "$log_file"
 fi
