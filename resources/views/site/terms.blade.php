@@ -80,7 +80,7 @@
                 <h2>3. Accounts and responsibilities</h2>
                 <ul>
                     <li>You must be at least 18 years old and able to enter into a binding contract to register.</li>
-                    <li>You must give accurate information when you register, including a valid email address and Nigerian mobile number, and keep it up to date. The person who registers a business must confirm their email address before using it.</li>
+                    <li>You must give accurate information when you register, including a valid email address and mobile phone number, and keep it up to date. The person who registers a business must confirm their email address before using it.</li>
                     <li>The person who registers a business becomes its Administrator. Administrators decide who receives staff accounts and which role each person has, and are responsible for removing access when it is no longer needed.</li>
                     <li>Each account is for one person. Keep your password and Quick PIN confidential and do not share accounts.</li>
                     <li>You are responsible for activity carried out through your business’s accounts. Tell us promptly at <a href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a> if you suspect unauthorised access.</li>

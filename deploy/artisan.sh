@@ -16,7 +16,7 @@ command="$1"
 read_only="about migrate:status db:show schedule:list route:list event:list list env inventra:check-return-valuations"
 confirmed="optimize optimize:clear config:cache config:clear route:cache route:clear view:cache view:clear event:cache event:clear
     down up inventra:create-admin inventra:sync-plans inventra:reconcile-operational-alerts inventra:advance-subscriptions
-    inventra:expire-discount-requests queue:retry schedule:run"
+    inventra:expire-discount-requests queue:retry schedule:run super-admin:create-owner super-admin:recover-owner"
 
 in_list() {
     local item
@@ -32,7 +32,8 @@ else
     die "'$command' is not on the allow-list. Migrations run only through deploy/deploy.sh --migrate."
 fi
 
-# A terminal is allocated so interactive commands (inventra:create-admin) can prompt, including for
-# hidden password input that never appears in this script's arguments or logs.
+# A terminal is allocated so interactive commands (inventra:create-admin, super-admin:create-owner,
+# super-admin:recover-owner) can prompt, including for hidden password input that never appears in
+# this script's arguments or logs.
 # shellcheck disable=SC2086
 ssh -t $SSH_OPTS "$INVENTRA_SSH_HOST" "cd '$REMOTE_APP' && '$INVENTRA_REMOTE_PHP' artisan $(printf '%q ' "$@")"

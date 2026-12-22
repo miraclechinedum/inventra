@@ -82,7 +82,7 @@
     </aside>
     <div class="inventra-workspace" x-bind:inert="compact && menuOpen">
         <header class="inventra-topbar">
-            <div class="inventra-topbar-title"><button id="navigation-toggle" type="button" class="inventra-menu-trigger" aria-controls="app-navigation" x-bind:aria-expanded="menuOpen" x-on:click="openMenu">Menu</button><span class="inventra-breadcrumb">Workspace <span aria-hidden="true">/</span></span><h1>{{ $title }}</h1></div>
+            <div class="inventra-topbar-title"><button id="navigation-toggle" type="button" class="inventra-menu-trigger" aria-controls="app-navigation" aria-label="Open navigation" x-bind:aria-expanded="menuOpen" x-on:click="openMenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="inventra-breadcrumb">Workspace <span aria-hidden="true">/</span></span><h1>{{ $title }}</h1></div>
             <div class="inventra-top-actions">
                 {{-- Navbar type-ahead. Results come from /search, which gates customers and products
                      by their own policies, so this box discloses nothing the list pages would not. --}}

@@ -53,7 +53,7 @@
         <section @class(['dash-kpis', 'is-three' => $kpis['inventoryValue'] === null]) aria-label="Business summary">
             {{-- Priced at cost, so shown to Administrators and Managers only; the value is null otherwise. --}}
             @if ($kpis['inventoryValue'] !== null)
-                <article class="dash-kpi">
+                <article class="dash-kpi is-inventory">
                     <span class="dash-kpi-head">
                         <span class="dash-kpi-icon is-blue" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h3"/></svg>
@@ -64,7 +64,7 @@
                 </article>
             @endif
 
-            <article class="dash-kpi">
+            <article class="dash-kpi is-sales-today">
                 <span class="dash-kpi-head">
                     <span class="dash-kpi-icon is-green" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-2 2-3-2-3 2-2-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg>
@@ -83,7 +83,7 @@
                 <strong class="dash-kpi-value">{{ $money($kpis['salesToday']) }}</strong>
             </article>
 
-            <article class="dash-kpi">
+            <article class="dash-kpi is-low-stock">
                 <span class="dash-kpi-head">
                     <span class="dash-kpi-icon is-amber" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
@@ -99,7 +99,7 @@
             {{-- The Figma's fourth card is "Pending Follow-Ups". Inventra has no follow-up concept —
                  no column, model or route — so rather than fabricating a number this reports a real
                  metric under its real name: completed sales still carrying a balance. --}}
-            <article class="dash-kpi">
+            <article class="dash-kpi is-outstanding">
                 <span class="dash-kpi-head">
                     <span class="dash-kpi-icon is-slate" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>

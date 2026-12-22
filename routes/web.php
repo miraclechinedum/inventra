@@ -32,6 +32,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\WhatsAppAutomationController;
 use App\Http\Controllers\WhatsAppLogController;
 use App\Http\Controllers\WhatsAppWebhookController;
+use App\Http\Middleware\EnsureRegistrationOpen;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->name('home');
@@ -52,9 +53,11 @@ Route::post('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'handle'])
 
 Route::middleware('guest')->group(function () {
     // Public signup: provisions a new Business and signs its owner in.
-    Route::get('/register', [RegisteredBusinessController::class, 'create'])->name('register');
+    Route::get('/register', [RegisteredBusinessController::class, 'create'])
+        ->middleware(EnsureRegistrationOpen::class)
+        ->name('register');
     Route::post('/register', [RegisteredBusinessController::class, 'store'])
-        ->middleware('throttle:signup')
+        ->middleware(['throttle:signup', EnsureRegistrationOpen::class])
         ->name('register.store');
 
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');

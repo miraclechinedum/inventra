@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\Concerns\BelongsToBusiness;
+use App\Support\AccountPhone;
 use App\Support\CanonicalLoginIdentifier;
 use App\Tenancy\CurrentBusiness;
 use Database\Factories\UserFactory;
@@ -47,7 +48,9 @@ class User extends Authenticatable implements MustVerifyEmail
             return;
         }
 
-        $normalized = self::normalizePhone($value);
+        // Owners who sign up may hold a number from any country; staff and command-line forms only
+        // offer Nigerian numbers, and validate that before a value reaches the model.
+        $normalized = AccountPhone::normalize($value);
 
         if ($normalized === null) {
             throw new InvalidArgumentException('The phone number is invalid.');

@@ -3,23 +3,27 @@
 namespace App\Http\Requests\Auth;
 
 use App\Models\User;
+use App\Support\AccountPhone;
 use App\Support\UnavailableIdentifier;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Validation\Validator;
 
 /**
  * Public signup: who the owner is and what their Business is called — nothing more.
  *
  * Email and phone are login identifiers, unique across every Business, and are canonicalised
- * before they are checked. An unavailable one is refused with the same wording staff forms use,
- * which never says an account exists. Role, status, Business and every other server-assigned field
+ * before they are checked; the phone is stored in E.164 for whichever country it belongs to. An
+ * unavailable one is refused with the same wording staff forms use, which never says an account
+ * exists. Role, status, Business and every other server-assigned field
  * are refused outright rather than ignored.
  */
 class RegisterBusinessRequest extends FormRequest
 {
+    public const INVALID_PHONE = 'Enter a valid mobile number for the country you chose.';
+
     private bool $phoneWasInvalid = false;
 
     public function authorize(): bool
@@ -41,11 +45,15 @@ class RegisterBusinessRequest extends FormRequest
             $normalized['email'] = Str::lower(trim($this->input('email')));
         }
 
+        // The country only decides how a number without a `+` prefix is read; an unknown one falls
+        // back to Nigeria for normalising and is refused by its own rule.
         if (is_string($this->input('phone'))) {
             $phone = trim($this->input('phone'));
-            $canonical = $phone === '' ? null : User::normalizePhone($phone);
+            $country = $this->input('phone_country');
+            $canonical = $phone === '' ? null : AccountPhone::normalize($phone, is_string($country) ? $country : null);
             $this->phoneWasInvalid = $phone !== '' && $canonical === null;
-            $normalized['phone'] = $canonical;
+            // An unusable number stays as typed so it is reported as invalid, never as missing.
+            $normalized['phone'] = $canonical ?? $phone;
         }
 
         $this->merge($normalized);
@@ -56,7 +64,8 @@ class RegisterBusinessRequest extends FormRequest
         return [
             'owner_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique(User::class, 'email')],
-            'phone' => ['required', 'string', 'max:17', Rule::unique(User::class, 'phone')],
+            'phone_country' => ['nullable', 'string', Rule::in(array_keys(AccountPhone::regions()))],
+            'phone' => ['bail', 'required', 'string', $this->rejectUnusablePhone(...), 'max:17', Rule::unique(User::class, 'phone')],
             'password' => ['required', 'string', 'confirmed', Password::min(8)->mixedCase()->numbers()],
             'business_name' => ['required', 'string', 'max:150'],
             // Assigned by the server alone.
@@ -77,19 +86,18 @@ class RegisterBusinessRequest extends FormRequest
         return [
             'owner_name.required' => 'Enter your full name.',
             'business_name.required' => 'Enter your business name.',
-            'phone.required' => 'Enter a Nigerian mobile number.',
+            'phone.required' => 'Enter your mobile number.',
+            'phone_country.in' => 'Choose the country your number is from.',
             'email.unique' => UnavailableIdentifier::EMAIL,
             'phone.unique' => UnavailableIdentifier::PHONE,
         ];
     }
 
-    public function withValidator(Validator $validator): void
+    private function rejectUnusablePhone(string $attribute, mixed $value, Closure $fail): void
     {
-        $validator->after(function (Validator $validator): void {
-            if ($this->phoneWasInvalid) {
-                $validator->errors()->add('phone', 'The phone number must be a valid Nigerian mobile number.');
-            }
-        });
+        if ($this->phoneWasInvalid) {
+            $fail(self::INVALID_PHONE);
+        }
     }
 
     /** @return array{business_name: string, owner_name: string, email: string, phone: string|null, password: string} */

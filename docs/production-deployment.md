@@ -167,3 +167,7 @@ Each needs a production change and is applied separately, with approval:
 - **First Administrator** for business 1 ("Inventra Smart Trade"):
   `deploy/artisan.sh inventra:create-admin --business=1` (interactive; the password is typed into
   the hidden prompt on the server).
+- **Platform owner** (after the platform migrations run): `deploy/artisan.sh super-admin:create-owner`,
+  then sign in at `/super-admin/login` and enrol the authenticator. A lost password or second factor
+  is restored with `deploy/artisan.sh super-admin:recover-owner --password` or `--mfa`. Both are
+  interactive and need a typed `RUN`.

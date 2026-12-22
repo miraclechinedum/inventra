@@ -89,6 +89,10 @@ try {
     echo 'db.reachable=false (', get_class($e), ')', PHP_EOL;
 }
 echo 'app.key_set=', config('app.key') ? 'true' : 'false', PHP_EOL;
+$platform = App\Http\Middleware\UsePlatformSession::class;
+echo 'session.platform_cookie_distinct=', method_exists($platform, 'cookieNamesCollide')
+    ? ($platform::cookieNamesCollide((string) config('session.cookie'), (string) config('super_admin.session.cookie')) ? 'false' : 'true')
+    : 'not_deployed', PHP_EOL;
 PHP
 
 declare -A cfg=()
@@ -103,6 +107,11 @@ done < <(cd "$APP" && "$PHP" artisan tinker --no-ansi --execute="$probe" 2>/dev/
 [ "${cfg[app.maintenance.driver]:-}" = file ] && pass "Maintenance driver: file" \
     || warn "Maintenance driver is '${cfg[app.maintenance.driver]:-unknown}'; the failure fallback assumes 'file'"
 [ "${cfg[session.secure]:-}" = true ] && pass "Secure session cookies" || warn "SESSION_SECURE_COOKIE is not true"
+case "${cfg[session.platform_cookie_distinct]:-}" in
+    true) pass "Platform and business session cookies are distinct" ;;
+    not_deployed) warn "The platform portal is not deployed yet; its session cookie was not checked" ;;
+    *) fail "SUPER_ADMIN_SESSION_COOKIE is empty or matches SESSION_COOKIE; the platform portal refuses to run" ;;
+esac
 
 if [ "${cfg[db.reachable]:-}" = true ]; then
     pass "Database reachable: ${cfg[db.version]:-unknown} via '${cfg[database.default]:-unknown}' connection; ${cfg[db.migrations_recorded]:-?} migrations recorded"

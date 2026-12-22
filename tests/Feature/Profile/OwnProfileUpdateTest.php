@@ -7,6 +7,7 @@ use App\Enums\UserStatus;
 use App\Http\Requests\Profile\UpdateOwnProfileRequest;
 use App\Http\Requests\Staff\UpdateStaffRequest;
 use App\Models\User;
+use App\Support\AccountPhone;
 use App\Support\CanonicalLoginIdentifier;
 use App\Support\UnavailableIdentifier;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -344,13 +345,24 @@ class OwnProfileUpdateTest extends TestCase
     {
         $user = User::factory()->create(['phone' => '+2348031112233']);
 
-        foreach (['12345', '080255501', '0602555019', 'not a phone', '+1 415 555 0190'] as $phone) {
+        foreach (['12345', '080255501', '0602555019', 'not a phone', '+44 20 7946 0958', '07911 123456 9'] as $phone) {
             $this->actingAs($user)
                 ->put(route('profile.update'), $this->payload(['phone' => $phone]))
-                ->assertSessionHasErrors(['phone' => 'Enter a valid Nigerian phone number.']);
+                ->assertSessionHasErrors(['phone' => AccountPhone::INVALID_MESSAGE]);
         }
 
         $this->assertSame('+2348031112233', $user->refresh()->phone);
+    }
+
+    public function test_an_international_mobile_number_is_stored_in_e164(): void
+    {
+        $user = User::factory()->create(['phone' => '+2348031112233']);
+
+        $this->actingAs($user)
+            ->put(route('profile.update'), $this->payload(['phone' => '+44 7911 123456']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('+447911123456', $user->refresh()->phone);
     }
 
     public function test_the_current_phone_can_be_resubmitted(): void

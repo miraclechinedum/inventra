@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Profile;
 
 use App\Models\User;
-use App\Support\CanonicalLoginIdentifier;
+use App\Support\AccountPhone;
 use App\Support\UnavailableIdentifier;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
@@ -20,7 +20,7 @@ use Illuminate\Validation\Validator;
  * present in `validated()` and cannot reach the action.
  *
  * Normalisation matches authentication exactly, which is the point that makes this safe: login
- * resolves an identifier through CanonicalLoginIdentifier (lower-cased email, `+234…` phone), so
+ * resolves an identifier through CanonicalLoginIdentifier (lower-cased email, E.164 phone), so
  * storing anything else here would leave an account that could no longer sign in with the
  * credentials its owner just chose. The same helper is used for both.
  */
@@ -59,7 +59,9 @@ class UpdateOwnProfileRequest extends FormRequest
         // silently dropped, which would look like a successful save that changed nothing.
         if (is_string($phone)) {
             $trimmed = trim($phone);
-            $canonical = $trimmed === '' ? null : CanonicalLoginIdentifier::normalizeNigerianPhone($trimmed);
+            // The account's own login phone: it may be the international number its owner signed
+            // up with, which this form resubmits on every save.
+            $canonical = $trimmed === '' ? null : AccountPhone::normalize($trimmed);
             $this->phoneWasInvalid = $trimmed !== '' && $canonical === null;
             $normalized['phone'] = $canonical;
         }
@@ -107,7 +109,7 @@ class UpdateOwnProfileRequest extends FormRequest
     {
         $validator->after(function (Validator $validator): void {
             if ($this->phoneWasInvalid) {
-                $validator->errors()->add('phone', 'Enter a valid Nigerian phone number.');
+                $validator->errors()->add('phone', AccountPhone::INVALID_MESSAGE);
             }
         });
     }

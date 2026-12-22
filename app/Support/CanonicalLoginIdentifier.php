@@ -19,7 +19,7 @@ final readonly class CanonicalLoginIdentifier
             return new self('email', Str::lower($identifier));
         }
 
-        $phone = self::normalizeNigerianPhone($identifier);
+        $phone = AccountPhone::normalize($identifier);
 
         return $phone === null ? null : new self('phone', $phone);
     }

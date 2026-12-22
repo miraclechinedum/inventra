@@ -2463,6 +2463,35 @@ Alpine.data('logoutTrigger', () => ({
     ask() { window.dispatchEvent(new CustomEvent('open-logout')); },
 }));
 
+// ── Public signup ───────────────────────────────────────────────────────────────────────────────
+// The server stays the only validator. This keeps its answers honest on screen: an error is hidden
+// once its field is edited, and the keyboard's Enter/Go key moves to the next empty field instead of
+// submitting a half-filled form, which on phones used to post blank passwords and business names.
+Alpine.data('signupForm', () => ({
+    submitting: false,
+    reveal: false,
+    dial: '',
+    init() { this.syncDial(); },
+    toggleReveal() { this.reveal = !this.reveal; },
+    syncDial() {
+        const select = this.$refs.country;
+        const option = select?.selectedOptions[0];
+        if (option) this.dial = `${option.value} ${option.dataset.dial}`;
+    },
+    clearError(event) {
+        const field = event.target.closest('.inventra-login-field');
+        field?.querySelectorAll('small').forEach(message => { message.hidden = true; });
+        event.target.removeAttribute('aria-invalid');
+    },
+    advance(event) {
+        if (event.target.tagName !== 'INPUT' || event.isComposing) return;
+        const empty = [...this.$el.querySelectorAll('input[required]')].find(input => input.value.trim() === '');
+        if (!empty) return;
+        event.preventDefault();
+        empty.focus();
+    },
+}));
+
 // ── Quick PIN setup ─────────────────────────────────────────────────────────────────────────────
 // The PIN is entered on the keypad or the keyboard, then entered again to confirm. Both values are
 // submitted separately so the server's own `confirmed` rule stays the authority; the mismatch check

@@ -136,6 +136,9 @@
     .inventra-workspace { margin-left: 0; }
     .inventra-menu-trigger, .inventra-menu-close { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--surface); padding: 0 10px; font-size: 12px; }
     .inventra-menu-close { font-size: 24px; }
+    /* The hamburger is an icon button the same size and shape as the notification bell beside it. */
+    .inventra-menu-trigger { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 9px; color: var(--ink-3); }
+    .inventra-menu-trigger:hover { background: var(--surface-subtle); }
     .inventra-nav-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: #0f172a66; }
     .inventra-topbar { padding: 0 24px; }
     .inventra-logo { padding: 0 24px; }
@@ -152,7 +155,10 @@
     .inventra-primary-action img { display: none; }
     .ui-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
     .ui-metric { padding: 16px; }
-    .ui-page-header h2, .inventra-content h1.text-3xl { font-size: 24px; }
+    .ui-page-header h2, .inventra-content h1.text-3xl { font-size: 22px; font-weight: 700; letter-spacing: -.4px; }
+    /* Phone typography: names and links in lists read at medium weight; bold is kept for page
+       titles, headline figures and primary actions. */
+    .inventra-content table a { font-weight: 500; }
     .inventra-content .flex.gap-2 { flex-wrap: wrap; }
     .ui-sale-guide { grid-template-columns: 1fr; }
     .ui-sale-line { grid-template-columns: 18px minmax(0,1fr) 76px; gap: 6px; }
@@ -315,6 +321,8 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 .inventra-content .ui-field textarea { height: auto; min-height: 88px; padding-top: 10px; resize: vertical; }
 .ui-field-error { margin-top: 6px; color: var(--danger-ink); font-size: 12px; line-height: 1.45; }
 .ui-field-hint { margin-top: 6px; color: var(--ink-faint); font-size: 11px; line-height: 1.5; }
+/* Field labels drop to medium weight on phones, where a column of semibold labels reads heavy. */
+@media (max-width: 767px) { .inventra-content .ui-field > label, .ui-field-label { font-weight: 500; } }
 .inventra-content .ui-field :is(input, select)[aria-invalid=true], .inventra-content .ui-field textarea[aria-invalid=true] { border-color: var(--when-light, #f87171) var(--when-dark, var(--danger-line-2)); background-color: var(--when-light, #fffbfb) var(--when-dark, var(--danger-soft)); }
 
 /* Naira prefix: the symbol is decoration inside the control, the input stays a plain input. */
@@ -1621,7 +1629,7 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
     .cust-row { padding: 14px; border-bottom: 1px solid var(--when-light, #eef2f7) var(--when-dark, var(--line-soft)); }
     .cust-table td { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 0; text-align: right; overflow-wrap: anywhere; }
     .cust-table td::before { flex: none; }
-    .cust-table td::before { content: attr(data-label); color: var(--ink-faint); font-size: 12px; font-weight: 600; }
+    .cust-table td::before { content: attr(data-label); color: var(--ink-faint); font-size: 12px; font-weight: 500; }
     /* S/N leads the card as a small number rather than consuming a labelled row. */
     .cust-table td.cust-sn { justify-content: flex-start; width: auto; padding: 0 0 2px; font-size: 12px; }
     .cust-table td.cust-sn::before { content: none; }
@@ -2467,17 +2475,50 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
     .topbar-search { flex-basis: 220px; }
 }
 @media (max-width: 720px) {
-    .dash-kpis,
-    .dash-kpis.is-three { grid-template-columns: 1fr; }
-    .dash-card-head { flex-wrap: wrap; }
+    /* Phones keep the four headline numbers in one compact 2×2 block, money first: Sales Today and
+       Outstanding, then the inventory card and Low Stock. Without the cost-priced inventory card
+       (Sales Representatives) the third card spans the row instead of leaving a hole. */
+    .dash-page { gap: 12px; }
+    /* `.dash-page` outweighs the setup card's own rules, which app.css declares after this file. */
+    .dash-page .dash-setup { margin-bottom: 0; padding: 14px 16px; }
+    .dash-page .dash-setup-head h2 { font-size: 15px; font-weight: 600; }
+    .dash-page .dash-setup-step { font-size: 13.5px; }
+    .dash-page .dash-setup-step a { font-weight: 500; }
+    .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .dash-kpis.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-kpis.is-three > .dash-kpi.is-low-stock { grid-column: 1 / -1; }
+    .dash-kpi.is-sales-today { order: 1; }
+    .dash-kpi.is-outstanding { order: 2; }
+    .dash-kpi.is-inventory { order: 3; }
+    .dash-kpi.is-low-stock { order: 4; }
+    .dash-kpi { min-width: 0; gap: 2px; padding: 12px 14px; border-radius: 12px; }
+    .dash-kpi-head { flex-wrap: wrap; gap: 6px; min-height: 0; margin-bottom: 6px; }
+    .dash-kpi-icon { width: 30px; height: 30px; border-radius: 9px; }
+    .dash-kpi-icon svg { width: 16px; height: 16px; }
+    .dash-kpi .dash-chip, .dash-kpi .dash-trend { padding: 2px 7px; font-size: 10.5px; font-weight: 500; }
+    .dash-kpi-label { font-size: 12px; line-height: 1.35; }
+    .dash-kpi-value { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+    .dash-card { border-radius: 12px; }
+    .dash-card-head { flex-wrap: wrap; padding: 14px 16px; gap: 10px; }
+    .dash-card-head h2 { font-size: 15px; font-weight: 600; }
+    .dash-card-sub strong { font-weight: 600; }
+    .dash-card-head .dash-button { padding: 7px 12px; font-size: 12.5px; }
+    .dash-chart { min-height: 168px; gap: 8px; padding-bottom: 14px; }
+    .dash-chart-axis { font-size: 10px; padding-bottom: 20px; }
+    .dash-chart-plot { gap: 8px; }
+    .dash-chart-label { font-size: 11px; }
+    .dash-chart-label.is-current { font-weight: 600; }
+    .dash-low-callout { margin: 0 16px 12px; font-weight: 500; }
+    .dash-low-table thead th, .dash-low-table tbody td { padding-left: 16px; padding-right: 16px; }
+    .dash-recent-table thead th, .dash-recent-table tbody td { padding-left: 16px; padding-right: 16px; white-space: nowrap; }
     .dash-low-callout { flex-wrap: wrap; }
     /* A grid child defaults to min-content width, which the chart's own columns push past the
        viewport. `min-width: 0` lets the card shrink to its track instead. */
     .dash-split > *, .dash-card { min-width: 0; }
     .dash-revenue, .dash-low-stock { min-height: 0; }
     .dash-chart { padding-left: 14px; padding-right: 14px; }
-    .dash-bar { max-width: 56px; }
-    /* Two rows: Menu and title on the left with the bell and Record Sale on the right, then the
+    .dash-bar { max-width: 44px; }
+    /* Two rows: hamburger and title on the left, bell and Record Sale on the right, then the
        search box across the full width. The actions wrapper steps out of the layout so its three
        children become items of the header itself: the title takes the free space, and the
        full-basis search is the only item that wraps. The shell's mobile rule hides every icon
@@ -2486,7 +2527,11 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
     .inventra-topbar { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
     .inventra-topbar-title { flex: 1 1 0; }
     .inventra-top-actions { display: contents; }
-    .inventra-top-actions .topbar-notifications .inventra-icon-button { display: inline-flex; }
+    /* Re-shown as the grid it is everywhere else: `place-items` is what centres the bell, and an
+       uncentred flex box left the icon in the top-left corner of its button. */
+    .inventra-top-actions .topbar-notifications .inventra-icon-button { display: grid; }
+    .inventra-top-actions .inventra-primary-action { min-height: 40px; height: 40px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+    .inventra-topbar h1 { font-size: 15px; font-weight: 600; }
     .topbar-search { flex: 1 1 100%; order: 3; }
     .topbar-search-panel, .topbar-notification-panel { width: min(360px, calc(100vw - 24px)); }
     /* The recent-sales table scrolls inside its own wrapper rather than squeezing every column

@@ -133,6 +133,28 @@ body { color:var(--inventra-text); }
 .inventra-auth-page .inventra-register-form .inventra-register-row>.inventra-login-field{min-width:0}
 @media (max-width:639px){.inventra-auth-page .inventra-register-form .inventra-register-row{grid-template-columns:minmax(0,1fr)}}
 
+/* Signup phone: a compact country-code chip leads the number. The native list sits invisibly over
+   the chip, so choosing a country stays the platform's own accessible picker; 16px keeps iOS from
+   zooming when it opens. */
+.inventra-auth-page .inventra-phone-control{padding-left:0}
+.inventra-phone-country{position:relative;display:flex;height:100%;flex:none;align-items:center;gap:6px;border-right:1px solid var(--line-2);padding:0 10px 0 14px;color:var(--ink-2);font-size:13px;font-weight:500;white-space:nowrap}
+.inventra-phone-country:after{content:'';width:6px;height:6px;margin-top:-3px;border-right:1.5px solid var(--ink-faint);border-bottom:1.5px solid var(--ink-faint);transform:rotate(45deg)}
+.inventra-phone-country select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.inventra-phone-country:has(select:focus-visible){color:var(--brand-ink)}
+
+/* Sign-in, signup and recovery on phones: the same hierarchy at a lighter weight. The heading stays
+   the one bold line; values, links and the submit label step down a weight. `body.` outweighs the
+   desktop auth rules in prototype.css. */
+@media (max-width:639px){
+body.inventra-auth-page .inventra-auth-form h2{font-size:22px;font-weight:700;letter-spacing:-.3px}
+body.inventra-auth-page .inventra-auth-subtitle{font-size:13.5px;line-height:1.45}
+body.inventra-auth-page .inventra-login-control input{font-weight:400}
+body.inventra-auth-page .inventra-sign-in{height:50px;font-size:15px;font-weight:600}
+body.inventra-auth-page .inventra-forgot-link,body.inventra-auth-page .inventra-auth-switch a{font-weight:500}
+body.inventra-auth-page .inventra-auth-legal a{font-weight:500}
+body.inventra-auth-page .inventra-pin-unlock{font-size:14px;font-weight:500}
+}
+
 /* Public signup typography: six fields plus two section headings make a long form, so values,
    placeholders, labels and headings step down in size and weight to keep it light. Scoped to the
    signup form so sign-in and in-app forms keep their own scale. Heights and icons are unchanged. */

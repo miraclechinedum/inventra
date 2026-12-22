@@ -526,12 +526,14 @@ class DashboardOverviewTest extends TestCase
         $rep = User::factory()->create(['role' => UserRole::SalesRep]);
         $repHtml = $this->page($rep);
         $this->assertStringContainsString('class="dash-kpis is-three"', $repHtml);
-        $this->assertSame(3, substr_count($repHtml, '<article class="dash-kpi">'));
+        $this->assertSame(3, preg_match_all('/<article class="dash-kpi is-[a-z-]+">/', $repHtml));
+        $this->assertStringNotContainsString('dash-kpi is-inventory', $repHtml);
 
         $adminHtml = $this->page();
         $this->assertStringContainsString('class="dash-kpis"', $adminHtml);
         $this->assertStringNotContainsString('is-three', $adminHtml);
-        $this->assertSame(4, substr_count($adminHtml, '<article class="dash-kpi">'));
+        $this->assertSame(4, preg_match_all('/<article class="dash-kpi is-[a-z-]+">/', $adminHtml));
+        $this->assertStringContainsString('dash-kpi is-inventory', $adminHtml);
     }
 
     /** "View Report" leads to a management-only page, so it is offered only to those who may open it. */

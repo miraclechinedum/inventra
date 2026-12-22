@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Business;
+use App\Platform\PlatformSettings;
 use App\Services\SecurityEventRecorder;
 use App\Tenancy\CurrentBusiness;
 use Closure;
@@ -23,6 +24,7 @@ class ResolveCurrentBusiness
     public function __construct(
         private readonly CurrentBusiness $current,
         private readonly SecurityEventRecorder $events,
+        private readonly PlatformSettings $settings,
     ) {}
 
     public function handle(Request $request, Closure $next): Response
@@ -46,11 +48,30 @@ class ResolveCurrentBusiness
                 abort(403);
             }
 
-            return redirect()->route('login')->with('status', 'This account cannot be used right now. Contact your business administrator.');
+            return redirect()->route('login')->with('status', $this->refusal($business));
         }
 
         $this->current->set($business);
 
         return $next($request);
+    }
+
+    /**
+     * Only a signed-in account reaches this, after its password was accepted, so naming the
+     * reason discloses nothing to someone who does not already hold the account.
+     */
+    private function refusal(?Business $business): string
+    {
+        $message = 'This account cannot be used right now. Contact your business administrator.';
+
+        if ($business === null || $business->isActive()) {
+            return $message;
+        }
+
+        $contact = array_filter([$this->settings->supportEmail(), $this->settings->supportPhone()]);
+
+        return $contact === []
+            ? $message
+            : 'This business is suspended on Inventra. Contact Inventra support at '.implode(' or ', $contact).'.';
     }
 }

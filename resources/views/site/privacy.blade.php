@@ -86,7 +86,7 @@
 
                 <h3>3.1 When a business signs up</h3>
                 <p>
-                    To create a business account we collect the owner’s full name, email address, Nigerian mobile phone
+                    To create a business account we collect the owner’s full name, email address, mobile phone
                     number, a password and the business name. Passwords are never stored in readable form; we store only a
                     one-way hash of them. We send an email to confirm the owner’s email address.
                 </p>
