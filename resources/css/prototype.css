@@ -2450,7 +2450,7 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
 
 /* ── Notification dropdown ───────────────────────────────────────────────── */
 .topbar-notifications { position: relative; flex: none; }
-.topbar-notification-panel { position: absolute; z-index: 60; top: calc(100% + 8px); right: 0; width: min(360px, calc(100vw - 32px)); padding: 4px; border: 1px solid var(--when-light, #e7ecf3) var(--when-dark, var(--line)); border-radius: 12px; background: var(--surface); box-shadow: 0 16px 34px -10px #0f172a29, 0 2px 6px #0f172a0f; }
+.topbar-notification-panel { position: absolute; z-index: 60; top: calc(100% + 8px); right: 0; width: min(360px, calc(100vw - 32px)); overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--when-light, #e7ecf3) var(--when-dark, var(--line)); border-radius: 12px; background: var(--surface); box-shadow: 0 16px 34px -10px #0f172a29, 0 2px 6px #0f172a0f; }
 .topbar-notification-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 10px; border-bottom: 1px solid var(--line-soft); }
 .topbar-notification-head strong { font-size: 14.5px; font-weight: 700; }
 .topbar-notification { display: flex; align-items: flex-start; gap: 11px; padding: 11px 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-faint); }
@@ -2533,7 +2533,9 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--brand-ink);
     .inventra-top-actions .inventra-primary-action { min-height: 40px; height: 40px; padding: 0 14px; font-size: 13px; font-weight: 600; }
     .inventra-topbar h1 { font-size: 15px; font-weight: 600; }
     .topbar-search { flex: 1 1 100%; order: 3; }
-    .topbar-search-panel, .topbar-notification-panel { width: min(360px, calc(100vw - 24px)); }
+    .topbar-search-panel { width: min(360px, calc(100vw - 24px)); }
+    /* Full width less the 12px gutter `notificationMenu.place()` keeps on each side. */
+    .topbar-notification-panel { width: calc(100vw - 24px); max-width: 420px; }
     /* The recent-sales table scrolls inside its own wrapper rather than squeezing every column
        until the amounts are unreadable. */
     .dash-recent-wrap { -webkit-overflow-scrolling: touch; }

@@ -2716,13 +2716,47 @@ Alpine.data('notificationMenu', () => ({
 
     toggle() {
         this.open = !this.open;
-        if (this.open) this.$nextTick(() => this.$el.querySelector('a, button[type=submit]')?.focus());
+        if (this.open) {
+            this.whenShown(() => {
+                this.place();
+                this.$root.querySelector('a, button[type=submit]')?.focus();
+            });
+        }
+    },
+
+    // Alpine reveals an x-show element on the next animation frame, later than $nextTick, so it
+    // is not closed by the click that opened it. Measuring or focusing before then sees a hidden,
+    // zero-width panel; this waits until it is rendered, still within the frame it first paints.
+    whenShown(callback) {
+        if (!this.open) return;
+        if (this.$refs.panel.getClientRects().length) callback();
+        else requestAnimationFrame(() => this.whenShown(callback));
     },
 
     close() {
         if (!this.open) return;
         this.open = false;
-        if (this.$el.contains(document.activeElement)) this.$refs.trigger?.focus();
+        if (this.$root.contains(document.activeElement)) this.$refs.trigger?.focus();
+    },
+
+    // The panel hangs from the bell and lines up with its right edge. On a phone the bell sits to
+    // the left of Record Sale, so a panel almost as wide as the screen would start beyond the
+    // left edge; it is shifted just enough to keep a gutter on both sides, and its height is
+    // capped to the space below the bell so the last notification and the footer link stay
+    // reachable in landscape.
+    place() {
+        const panel = this.$refs.panel;
+        if (!this.open || !panel) return;
+
+        const gutter = 12;
+        const viewport = document.documentElement.clientWidth;
+        const anchor = this.$root.getBoundingClientRect();
+        const width = panel.offsetWidth;
+        const left = Math.max(gutter, Math.min(anchor.right - width, viewport - gutter - width));
+
+        panel.style.right = 'auto';
+        panel.style.left = `${Math.round(left - anchor.left)}px`;
+        panel.style.maxHeight = `${Math.max(240, Math.floor(window.innerHeight - panel.getBoundingClientRect().top - gutter))}px`;
     },
 }));
 

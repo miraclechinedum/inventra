@@ -158,7 +158,7 @@
                 </div>
 
                 @if($management)
-                    <div class="topbar-notifications" x-data="notificationMenu" x-on:keydown.escape.window="close" x-on:click.outside="close">
+                    <div class="topbar-notifications" x-data="notificationMenu" x-on:keydown.escape.window="close" x-on:click.outside="close" x-on:resize.window="place">
                         <button type="button" class="inventra-icon-button" x-ref="trigger" x-on:click="toggle"
                                 aria-haspopup="menu" aria-controls="topbar-notification-panel"
                                 x-bind:aria-expanded="open ? 'true' : 'false'"
@@ -167,7 +167,7 @@
                             @if($unreadAlerts !== '')<span class="inventra-topbar-badge">{{ $unreadAlerts }}</span>@endif
                         </button>
 
-                        <div class="topbar-notification-panel" id="topbar-notification-panel" x-cloak x-show="open">
+                        <div class="topbar-notification-panel" id="topbar-notification-panel" x-ref="panel" x-cloak x-show="open">
                             <header class="topbar-notification-head">
                                 <strong>Notifications</strong>
                                 @if($unreadAlerts !== '')
